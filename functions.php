@@ -91,6 +91,62 @@ function sydeblog_resource_hints() {
 add_action('wp_head', 'sydeblog_resource_hints', 1);
 
 /**
+ * Preload the front-page hero image and expose its attachment ID for lazy-loading controls.
+ */
+function sydeblog_preload_hero_image() {
+    if ( ! is_front_page() ) {
+        return;
+    }
+    $hero = new WP_Query( array( 'posts_per_page' => 1 ) );
+    if ( $hero->have_posts() ) {
+        $hero->the_post();
+        $thumb_id = get_post_thumbnail_id();
+        if ( $thumb_id ) {
+            $src = wp_get_attachment_image_url( $thumb_id, 'large' );
+            if ( $src ) {
+                global $sydeblog_hero_image_id;
+                $sydeblog_hero_image_id = intval( $thumb_id );
+                echo '<link rel="preload" as="image" href="' . esc_url( $src ) . '">' . "\n";
+            }
+        }
+        wp_reset_postdata();
+    }
+}
+add_action( 'wp_head', 'sydeblog_preload_hero_image', 2 );
+
+/**
+ * Add native lazy-loading by default, but keep the preloaded hero image eager.
+ */
+function sydeblog_image_attributes( $attr, $attachment, $size ) {
+    if ( is_admin() ) {
+        return $attr;
+    }
+    global $sydeblog_hero_image_id;
+    $attachment_id = 0;
+    if ( is_object( $attachment ) && isset( $attachment->ID ) ) {
+        $attachment_id = intval( $attachment->ID );
+    } elseif ( is_array( $attachment ) && isset( $attachment['ID'] ) ) {
+        $attachment_id = intval( $attachment['ID'] );
+    } elseif ( is_int( $attachment ) ) {
+        $attachment_id = intval( $attachment );
+    }
+
+    if ( $attachment_id && isset( $sydeblog_hero_image_id ) && $attachment_id === $sydeblog_hero_image_id ) {
+        $attr['loading'] = 'eager';
+        $attr['decoding'] = 'async';
+    } else {
+        if ( empty( $attr['loading'] ) ) {
+            $attr['loading'] = 'lazy';
+        }
+        if ( empty( $attr['decoding'] ) ) {
+            $attr['decoding'] = 'async';
+        }
+    }
+    return $attr;
+}
+add_filter( 'wp_get_attachment_image_attributes', 'sydeblog_image_attributes', 10, 3 );
+
+/**
  * Add `defer` attribute to selected front-end scripts for performance.
  */
 function sydeblog_add_defer_attribute($tag, $handle, $src) {
