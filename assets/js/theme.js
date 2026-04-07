@@ -1,0 +1,360 @@
+document.addEventListener('DOMContentLoaded', function () {
+    const slides = document.querySelectorAll('.hero-slide');
+    let activeSlide = 0;
+    let slideTimer;
+
+    function showSlide(index) {
+        slides.forEach((slide, slideIndex) => {
+            slide.classList.toggle('active', slideIndex === index);
+        });
+    }
+
+    function nextSlide() {
+        activeSlide = (activeSlide + 1) % slides.length;
+        showSlide(activeSlide);
+    }
+
+    if (slides.length) {
+        showSlide(activeSlide);
+        slideTimer = setInterval(nextSlide, 6000);
+
+        const hero = document.querySelector('.hero-carousel');
+        hero?.addEventListener('mouseenter', () => clearInterval(slideTimer));
+        hero?.addEventListener('mouseleave', () => {
+            slideTimer = setInterval(nextSlide, 6000);
+        });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const primaryMenu = document.getElementById('primaryMenu');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+    const searchToggle = document.getElementById('searchToggle');
+    const searchFormContainer = document.querySelector('.search-form-container');
+    const searchToggleMobile = document.getElementById('searchToggleMobile');
+
+    // New mobile header elements
+    const mobileSearchToggle = document.getElementById('mobileSearchToggle');
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileUserToggle = document.getElementById('mobileUserToggle');
+    const mobileSearchOverlay = document.getElementById('mobileSearchOverlay');
+    const mobileUserOverlay = document.getElementById('mobileUserOverlay');
+    const mobileSearchClose = document.getElementById('mobileSearchClose');
+    const mobileUserClose = document.getElementById('mobileUserClose');
+
+    // Mobile menu toggle (old system - keeping for compatibility)
+    menuToggle?.addEventListener('click', () => {
+        mobileMenuOverlay?.classList.toggle('active');
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true' ? 'false' : 'true';
+        menuToggle?.setAttribute('aria-expanded', expanded);
+        document.body.style.overflow = mobileMenuOverlay?.classList.contains('active') ? 'hidden' : '';
+    });
+
+    // New mobile menu toggle
+    mobileMenuToggle?.addEventListener('click', () => {
+        mobileMenuOverlay?.classList.toggle('active');
+        document.body.style.overflow = mobileMenuOverlay?.classList.contains('active') ? 'hidden' : '';
+    });
+
+    // Mobile search toggle
+    mobileSearchToggle?.addEventListener('click', () => {
+        mobileSearchOverlay?.classList.toggle('active');
+        document.body.style.overflow = mobileSearchOverlay?.classList.contains('active') ? 'hidden' : '';
+    });
+
+    // Mobile user toggle
+    mobileUserToggle?.addEventListener('click', () => {
+        mobileUserOverlay?.classList.toggle('active');
+        document.body.style.overflow = mobileUserOverlay?.classList.contains('active') ? 'hidden' : '';
+    });
+
+    // Close mobile overlays
+    mobileMenuClose?.addEventListener('click', () => {
+        mobileMenuOverlay?.classList.remove('active');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    });
+
+    mobileSearchClose?.addEventListener('click', () => {
+        mobileSearchOverlay?.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    mobileUserClose?.addEventListener('click', () => {
+        mobileUserOverlay?.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    // Close mobile overlays when clicking outside
+    [mobileMenuOverlay, mobileSearchOverlay, mobileUserOverlay].forEach(overlay => {
+        overlay?.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+                menuToggle?.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+    // Close mobile menu when clicking menu items
+    const mobileMenuItems = document.querySelectorAll('.mobile-menu-items a, .mobile-pages a');
+    mobileMenuItems.forEach(item => {
+        item.addEventListener('click', () => {
+            mobileMenuOverlay?.classList.remove('active');
+            menuToggle?.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        });
+    });
+
+    // Mobile login button
+    mobileLoginBtn?.addEventListener('click', () => {
+        mobileMenuOverlay?.classList.remove('active');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        // Trigger login modal
+        const loginBtn = document.getElementById('loginBtn');
+        if (loginBtn) {
+            loginBtn.click();
+        }
+    });
+
+    // Search toggle for desktop
+    searchToggle?.addEventListener('click', () => {
+        searchFormContainer?.classList.toggle('active');
+    });
+
+    // Search toggle for mobile
+    searchToggleMobile?.addEventListener('click', () => {
+        searchFormContainer?.classList.toggle('active');
+    });
+
+    // Close search when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-bar')) {
+            searchFormContainer?.classList.remove('active');
+        }
+    });
+
+    // Header scroll effect
+    const header = document.querySelector('header.site-header');
+    let lastScrollTop = 0;
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        if (scrollTop > 100) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+        lastScrollTop = scrollTop;
+    });
+
+    // Modal functionality
+    const loginBtn = document.getElementById('loginBtn');
+    const modal = document.getElementById('loginModal');
+    const closeModal = document.querySelector('.close-modal');
+    const tabLinks = document.querySelectorAll('.tab-link');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    loginBtn?.addEventListener('click', () => {
+        modal.style.display = 'block';
+    });
+
+    closeModal?.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+
+    tabLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            tabLinks.forEach(l => l.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            link.classList.add('active');
+            document.getElementById(link.dataset.tab + '-tab').classList.add('active');
+        });
+    });
+
+    // Signup form
+    const signupForm = document.getElementById('signupForm');
+    signupForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(signupForm);
+        formData.append('action', 'signup');
+        formData.append('nonce', theme_ajax.signup_nonce);
+
+        fetch(theme_ajax.ajax_url, {
+            method: 'POST',
+            body: formData,
+        })
+        .then(response => response.text())
+        .then(data => {
+            alert(data);
+            if (data === 'Registration successful') {
+                modal.style.display = 'none';
+            }
+        })
+        .catch(() => alert('Error during registration'));
+    });
+
+    // Back to top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            backToTop.classList.add('show');
+        } else {
+            backToTop.classList.remove('show');
+        }
+    });
+    backToTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+    const tabContent = document.getElementById('tab-content');
+
+    function renderPosts(posts) {
+        if (!tabContent) return;
+        if (!posts.length) {
+            tabContent.innerHTML = '<p class="empty-state">No posts found.</p>';
+            return;
+        }
+        tabContent.innerHTML = posts.map(post => {
+            const image = post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0]?.source_url
+                ? `<img src="${post._embedded['wp:featuredmedia'][0].source_url}" alt="${post.title.rendered}">`
+                : '';
+            return `
+                <article class="card fade-in">
+                    ${image}
+                    <div class="card-body">
+                        <h3><a href="${post.link}">${post.title.rendered}</a></h3>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    function loadCategoryPosts(button) {
+        if (!button || !tabContent) return;
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        tabContent.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+
+        fetch(`/wp-json/wp/v2/posts?categories=${button.dataset.cat}&_embed&per_page=6`)
+            .then(response => response.json())
+            .then(renderPosts)
+            .catch(() => {
+                tabContent.innerHTML = '<p class="empty-state">Error loading posts.</p>';
+            });
+    }
+
+    if (tabButtons.length) {
+        loadCategoryPosts(tabButtons[0]);
+        tabButtons.forEach(button => button.addEventListener('click', () => loadCategoryPosts(button)));
+    }
+
+    const postContainer = document.getElementById('post-container');
+    const loadMoreButton = document.getElementById('loadMore');
+    let page = parseInt(loadMoreButton?.dataset.page || 2, 10);
+    let loading = false;
+
+    function loadMorePosts() {
+        if (!postContainer || !loadMoreButton || loading || loadMoreButton.disabled) return;
+        loading = true;
+        loadMoreButton.textContent = 'Loading...';
+
+        const body = new URLSearchParams();
+        body.append('action', 'load_more');
+        body.append('page', page);
+        body.append('nonce', theme_ajax.nonce);
+
+        fetch(theme_ajax.ajax_url, {
+            method: 'POST',
+            body: body.toString(),
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        })
+            .then(response => response.text())
+            .then(html => {
+                if (!html.trim()) {
+                    loadMoreButton.textContent = 'No more posts';
+                    loadMoreButton.disabled = true;
+                    return;
+                }
+                postContainer.insertAdjacentHTML('beforeend', html);
+                page += 1;
+                loadMoreButton.textContent = 'Load More';
+            })
+            .catch(() => {
+                loadMoreButton.textContent = 'Error loading posts';
+            })
+            .finally(() => {
+                loading = false;
+            });
+    }
+
+    loadMoreButton?.addEventListener('click', loadMorePosts);
+    window.addEventListener('scroll', () => {
+        if (!postContainer || !loadMoreButton || loadMoreButton.disabled) return;
+        const nearBottom = window.scrollY + window.innerHeight >= document.body.offsetHeight - 240;
+        if (nearBottom) {
+            loadMorePosts();
+        }
+    });
+
+    /* Primary menu: keyboard navigation and scroll indicators */
+    (function() {
+        const primaryNav = document.querySelector('.primary-nav');
+        const primaryMenu = primaryNav?.querySelector('.primary-menu');
+        const wrapper = primaryNav?.closest('.primary-menu-wrapper') || primaryNav?.parentElement;
+
+        if (!primaryMenu || !wrapper) return;
+
+        function updateMenuIndicators() {
+            const showLeft = primaryMenu.scrollLeft > 8;
+            const showRight = primaryMenu.scrollLeft + primaryMenu.clientWidth < primaryMenu.scrollWidth - 8;
+            wrapper.classList.toggle('has-scroll-left', showLeft);
+            wrapper.classList.toggle('has-scroll-right', showRight);
+        }
+
+        // Initial check
+        updateMenuIndicators();
+
+        primaryMenu.addEventListener('scroll', updateMenuIndicators);
+        window.addEventListener('resize', updateMenuIndicators);
+
+        // Keyboard navigation: left/right/home/end while inside the menu
+        primaryMenu.addEventListener('keydown', (e) => {
+            const focusable = Array.from(primaryMenu.querySelectorAll('a'));
+            if (!focusable.length) return;
+            const idx = focusable.indexOf(document.activeElement);
+
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                const next = focusable[Math.min(focusable.length - 1, Math.max(0, idx + 1))] || focusable[0];
+                next.focus();
+                next.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const prev = focusable[Math.max(0, idx - 1)] || focusable[focusable.length - 1];
+                prev.focus();
+                prev.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                focusable[0].focus();
+                focusable[0].scrollIntoView({ behavior: 'smooth', inline: 'start' });
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                focusable[focusable.length - 1].focus();
+                focusable[focusable.length - 1].scrollIntoView({ behavior: 'smooth', inline: 'end' });
+            }
+        });
+
+        // ensure anchors are keyboard-focusable inside the scroll container
+        primaryMenu.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '0'));
+    })();
+});

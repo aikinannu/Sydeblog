@@ -1,0 +1,14 @@
+{
+  "name": "sydeblog-theme-build",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "terser": "^5.18.0",
+    "clean-css-cli": "^5.8.0"
+  },
+  "scripts": {
+    "build:js": "terser assets/js/theme.js -c -m -o assets/js/theme.min.js && terser assets/js/progress.js -c -m -o assets/js/progress.min.js",
+    "build:css": "cleancss -o style.min.css style.css",
+    "build": "npm run build:css && npm run build:js"
+  }
+}

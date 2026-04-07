@@ -1,0 +1,9 @@
+body.dark {
+    background: #121212;
+    color: #eee;
+}
+
+body.dark .post,
+body.dark .sidebar {
+    background: #1e1e1e;
+}
