@@ -61,6 +61,55 @@
 
     <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
 </footer>
+</footer>
+
+<!-- Login / Signup modal (used by theme JS) -->
+<div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+        <span class="close-modal" aria-label="<?php esc_attr_e('Close', 'sydeblog'); ?>">&times;</span>
+
+        <div class="modal-tabs">
+            <button class="tab-link active" data-tab="login"><?php esc_html_e('Login', 'sydeblog'); ?></button>
+            <button class="tab-link" data-tab="signup"><?php esc_html_e('Sign up', 'sydeblog'); ?></button>
+        </div>
+
+        <div id="login-tab" class="tab-content active">
+            <form id="loginform">
+                <p>
+                    <label><?php esc_html_e('Username or Email', 'sydeblog'); ?>
+                        <input type="text" name="log" required>
+                    </label>
+                </p>
+                <p>
+                    <label><?php esc_html_e('Password', 'sydeblog'); ?>
+                        <input type="password" name="pwd" required>
+                    </label>
+                </p>
+                <p>
+                    <button type="submit" class="btn"><?php esc_html_e('Login', 'sydeblog'); ?></button>
+                </p>
+            </form>
+        </div>
+
+        <div id="signup-tab" class="tab-content">
+            <form id="signupForm">
+                <p>
+                    <label><?php esc_html_e('Username', 'sydeblog'); ?>
+                        <input type="text" name="user_login" required>
+                    </label>
+                </p>
+                <p>
+                    <label><?php esc_html_e('Email', 'sydeblog'); ?>
+                        <input type="email" name="user_email" required>
+                    </label>
+                </p>
+                <p>
+                    <button type="submit" class="btn"><?php esc_html_e('Sign up', 'sydeblog'); ?></button>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
 
 <?php wp_footer(); ?>
 </body>
