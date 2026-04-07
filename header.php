@@ -4,20 +4,6 @@
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php wp_head(); ?>
-    <style id="critical-css">
-    /* Critical CSS: compact header + hero (minimal, above-the-fold) */
-    header.site-header{background:var(--gold);position:sticky;top:0;z-index:900;border-bottom:1px solid rgba(212,175,55,0.2);backdrop-filter:blur(12px)}
-    .header-flex{display:flex;align-items:center;gap:18px;padding:12px 0}
-    .logo img,.site-title{max-height:48px;font-size:1.9rem}
-    .header-actions{display:flex;gap:10px;align-items:center}
-    .primary-menu-wrapper{max-width:960px}
-    .hero-carousel{position:relative;height:560px;margin-top:36px;overflow:hidden}
-    .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
-    .hero-slide.active{opacity:1}
-    .hero-slide img{width:100%;height:100%;object-fit:cover}
-    .hero-overlay{position:absolute;left:clamp(12px,4vw,32px);bottom:clamp(16px,4vw,40px);max-width:min(720px,calc(100% - 48px));color:#fff}
-    @media(max-width:768px){.header-flex{padding:8px 12px}.logo img,.site-title{max-height:40px;font-size:1.2rem}.hero-carousel{height:420px;margin-top:24px}.primary-menu-wrapper{display:none}}
-    </style>
 </head>
 
 <body <?php body_class(); ?>>
@@ -122,9 +108,9 @@
     <div id="mobileUserOverlay" class="mobile-overlay user-overlay" aria-hidden="true">
         <div class="mobile-overlay-inner">
             <button id="mobileUserClose" class="overlay-close" aria-label="<?php esc_attr_e('Close account', 'sydeblog'); ?>">&times;</button>
-            <div class="mobile-user-actions">
+                <div class="mobile-user-actions">
                 <button id="mobileLoginBtnInner" class="btn" onclick="document.getElementById('loginBtn').click();"><?php esc_html_e('Login', 'sydeblog'); ?></button>
-                <a href="<?php echo esc_url(wp_registration_url()); ?>" class="btn" style="margin-left:12px"><?php esc_html_e('Sign up', 'sydeblog'); ?></a>
+                <a href="<?php echo esc_url(wp_registration_url()); ?>" class="btn"><?php esc_html_e('Sign up', 'sydeblog'); ?></a>
             </div>
         </div>
     </div>
