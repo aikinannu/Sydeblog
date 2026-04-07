@@ -27,7 +27,9 @@
                     </header>
 
                     <div class="post-content">
-                        <?php the_content(); ?>
+                        <div class="post-content-inner">
+                            <?php the_content(); ?>
+                        </div>
                     </div>
 
                     <footer class="post-footer">

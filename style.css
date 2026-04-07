@@ -1742,6 +1742,39 @@ body.dark {
     margin-bottom: 40px;
 }
 
+/* Center and limit the readable text column while keeping media visually wide */
+.post-content-inner {
+    max-width: 72ch;
+    margin: 0 auto;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+/* Images and wide media inside the post should break out of the text column */
+.post-content img,
+.post-content figure {
+    display: block;
+    max-width: none;
+    width: calc(100% + 40px);
+    margin: 20px -20px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Gutenberg-like wide/aligned images support */
+.post-content .alignwide,
+.post-content .wp-block-image.alignwide {
+    width: calc(100% + 48px);
+    margin-left: -24px;
+    margin-right: -24px;
+}
+
+@media (max-width: 900px) {
+    .post-content-inner { max-width: 100%; padding: 0 12px; }
+    .post-content img,
+    .post-content figure { width: 100%; margin: 16px 0; }
+}
+
 .post-content h2,
 .post-content h3,
 .post-content h4 {

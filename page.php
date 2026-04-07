@@ -15,7 +15,9 @@
                     </header>
 
                     <div class="post-content">
-                        <?php the_content(); ?>
+                        <div class="post-content-inner">
+                            <?php the_content(); ?>
+                        </div>
                     </div>
 
                     <?php wp_link_pages([
