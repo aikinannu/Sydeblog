@@ -4,6 +4,16 @@
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php wp_head(); ?>
+    <style>
+    /* Inline overrides to ensure updated accessibility/layout fixes load after enqueued styles */
+    header.site-header, .site-footer { position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; width: 100vw; box-sizing: border-box; padding-left: 24px; padding-right: 24px; }
+    .hero-overlay .hero-label, .featured-content > .hero-label { background-color: rgba(0,0,0,0.98) !important; color: #ffffff !important; mix-blend-mode: normal !important; position: relative !important; z-index: 60 !important; display: inline-block !important; }
+    #mobileLoginBtn { background-color: #0b0b0b !important; background-image: none !important; color: #ffffff !important; border: none !important; position: relative !important; z-index: 1200 !important; }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr !important; margin: 24px 0 !important; gap: 24px !important; } .sidebar { position: static !important; top: auto !important; max-width: none !important; width: 100% !important; margin: 0 !important; } .container { padding-left: 12px !important; padding-right: 12px !important; } }
+    .widget.featured-posts .featured-card { display: flex !important; gap: 12px !important; align-items: flex-start !important; min-height: auto !important; padding: 10px 0 !important; border-bottom: 1px solid rgba(31,41,55,0.06) !important; background: transparent !important; }
+    .widget.featured-posts .featured-card a img, .widget.featured-posts .featured-card img { width: 88px !important; height: 88px !important; object-fit: cover !important; border-radius: 8px !important; min-width: 88px !important; }
+    .widget.featured-posts .featured-card h4 { margin: 0 !important; font-size: 1rem !important; line-height: 1.2 !important; font-weight: 600 !important; }
+    </style>
 </head>
 
 <body <?php body_class(); ?>>
@@ -69,7 +79,10 @@
                     </button>
 
                     <button id="mobileLoginBtn" class="login-btn mobile-only" aria-label="<?php esc_attr_e('Login', 'sydeblog'); ?>"><?php esc_html_e('Login', 'sydeblog'); ?></button>
+                    <button id="mobileSignupBtn" class="signup-btn mobile-only" aria-label="<?php esc_attr_e('Sign up', 'sydeblog'); ?>"><?php esc_html_e('Sign up', 'sydeblog'); ?></button>
+
                     <button id="loginBtn" class="login-btn desktop-only" aria-label="<?php esc_attr_e('Login', 'sydeblog'); ?>"><?php esc_html_e('Login', 'sydeblog'); ?></button>
+                    <button id="signupBtn" class="signup-btn desktop-only" aria-label="<?php esc_attr_e('Sign up', 'sydeblog'); ?>"><?php esc_html_e('Sign up', 'sydeblog'); ?></button>
                 </div>
 
     <!-- Mobile overlays used by JS: menu, search, and user/account -->

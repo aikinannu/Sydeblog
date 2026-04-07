@@ -212,6 +212,27 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Sign up buttons open modal and switch to signup tab
+    const signupBtn = document.getElementById('signupBtn');
+    const mobileSignupBtn = document.getElementById('mobileSignupBtn');
+
+    function openModalToSignup() {
+        if (!modal) return;
+        modal.style.display = 'block';
+        modal.setAttribute('aria-hidden', 'false');
+        // switch to signup tab
+        tabLinks.forEach(l => l.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        const signupLink = Array.from(tabLinks).find(l => l.dataset.tab === 'signup');
+        if (signupLink) {
+            signupLink.classList.add('active');
+            document.getElementById('signup-tab').classList.add('active');
+        }
+    }
+
+    signupBtn?.addEventListener('click', openModalToSignup);
+    mobileSignupBtn?.addEventListener('click', openModalToSignup);
+
     // Signup form
     const signupForm = document.getElementById('signupForm');
     signupForm?.addEventListener('submit', (e) => {

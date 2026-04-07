@@ -1,7 +1,7 @@
 <?php get_header(); ?>
 
 <div class="full-width-top">
-    <div class="breaking-news">
+    <div class="breaking-news" role="region" aria-label="<?php esc_attr_e('Breaking news', 'sydeblog'); ?>">
         <span><?php esc_html_e('Breaking', 'sydeblog'); ?></span>
         <div class="breaking-scroll" role="region" aria-live="polite">
             <?php
@@ -16,7 +16,7 @@
         </div>
     </div>
 
-    <section class="hero-carousel">
+    <section class="hero-carousel" aria-label="<?php esc_attr_e('Featured stories', 'sydeblog'); ?>">
         <?php
         $hero = new WP_Query([ 'posts_per_page' => 4 ]);
         if ($hero->have_posts()) : $count = 0;
@@ -48,7 +48,7 @@
         ?>
     </section>
 
-    <section class="featured-block">
+    <section class="featured-block" aria-label="<?php esc_attr_e('Featured highlights', 'sydeblog'); ?>">
         <?php
         $featured = new WP_Query([
             'posts_per_page' => 3,
@@ -68,7 +68,7 @@
                         </div>
                         <div class="featured-content">
                             <span class="hero-label"><?php esc_html_e('Editor’s Pick', 'sydeblog'); ?></span>
-                            <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                            <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
                             <span class="post-meta"><?php echo get_the_date(); ?> · <?php echo sydeblog_read_time(get_the_content()); ?></span>
                         </div>
                     </article>
@@ -98,7 +98,7 @@
                 </div>
                 <div class="featured-content">
                     <span class="hero-label"><?php esc_html_e('Editor’s Pick', 'sydeblog'); ?></span>
-                    <h3><?php esc_html_e('Curated reads to inspire your next great idea', 'sydeblog'); ?></h3>
+                    <h2><?php esc_html_e('Curated reads to inspire your next great idea', 'sydeblog'); ?></h2>
                     <span class="post-meta"><?php echo date_i18n(get_option('date_format')); ?> · 4 min read</span>
                 </div>
             </article>
@@ -153,9 +153,9 @@
                 while ($trending->have_posts()) : $trending->the_post(); ?>
                     <article class="card">
                         <?php if (has_post_thumbnail()) : ?>
-                            <a href="<?php the_permalink(); ?>"><?php the_post_thumbnail('medium'); ?></a>
+                            <a href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>"><?php the_post_thumbnail('medium'); ?></a>
                         <?php else : ?>
-                            <a href="<?php the_permalink(); ?>">
+                            <a href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
                                 <img src="https://via.placeholder.com/800x520/1a1a1a/d4af37?text=Trending+Story" alt="Trending story placeholder">
                             </a>
                         <?php endif; ?>
@@ -193,9 +193,9 @@
                 while ($latest->have_posts()) : $latest->the_post(); ?>
                     <article class="card">
                         <?php if (has_post_thumbnail()) : ?>
-                            <a href="<?php the_permalink(); ?>"><?php the_post_thumbnail('medium'); ?></a>
+                            <a href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>"><?php the_post_thumbnail('medium'); ?></a>
                         <?php else : ?>
-                            <a href="<?php the_permalink(); ?>">
+                            <a href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
                                 <img src="https://via.placeholder.com/800x520/1a1a1a/d4af37?text=Latest+Article" alt="Latest article placeholder">
                             </a>
                         <?php endif; ?>

@@ -26,7 +26,7 @@
         while ($featured->have_posts()) : $featured->the_post(); ?>
 
             <div class="featured-card">
-                <a href="<?php the_permalink(); ?>">
+                <a href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
                     <?php if (has_post_thumbnail()) : ?>
                         <?php the_post_thumbnail('medium'); ?>
                     <?php else : ?>
@@ -44,7 +44,7 @@
     <?php endwhile; wp_reset_postdata(); else : ?>
 
         <div class="featured-card">
-            <a href="#">
+            <a href="#" aria-label="<?php esc_attr_e('Featured post', 'sydeblog'); ?>">
                 <img src="https://via.placeholder.com/260x180/1a1a1a/d4af37?text=Featured+Post" alt="Featured post placeholder">
             </a>
             <h4>
@@ -52,7 +52,7 @@
             </h4>
         </div>
         <div class="featured-card">
-            <a href="#">
+            <a href="#" aria-label="<?php esc_attr_e('Featured post', 'sydeblog'); ?>">
                 <img src="https://via.placeholder.com/260x180/1a1a1a/d4af37?text=Featured+Post" alt="Featured post placeholder">
             </a>
             <h4>
@@ -60,7 +60,7 @@
             </h4>
         </div>
         <div class="featured-card">
-            <a href="#">
+            <a href="#" aria-label="<?php esc_attr_e('Featured post', 'sydeblog'); ?>">
                 <img src="https://via.placeholder.com/260x180/1a1a1a/d4af37?text=Featured+Post" alt="Featured post placeholder">
             </a>
             <h4>
@@ -91,7 +91,7 @@
             
             <div class="trend-row">
                 <div class="trend-thumb">
-                    <a href="<?php the_permalink(); ?>">
+                    <a href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
                         <?php if (has_post_thumbnail()) : ?>
                             <?php the_post_thumbnail('thumbnail'); ?>
                         <?php else : ?>
@@ -112,7 +112,7 @@
         <?php for ($i = 0; $i < 4; $i++) : ?>
             <div class="trend-row">
                 <div class="trend-thumb">
-                    <a href="#">
+                    <a href="#" aria-label="<?php esc_attr_e('Trending post', 'sydeblog'); ?>">
                         <img src="https://via.placeholder.com/80x80/1a1a1a/d4af37?text=Trend" alt="Trending placeholder">
                     </a>
                 </div>

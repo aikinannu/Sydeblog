@@ -42,6 +42,7 @@ body {
     font-family: var(--body-font);
     background: radial-gradient(circle at top, var(--bg-overlay), transparent 28%), var(--bg);
     color: var(--text);
+    font-size: 15px;
     line-height: 1.7;
     min-height: 100vh;
     overflow-x: hidden;
@@ -387,18 +388,22 @@ header.site-header.scrolled .site-tagline {
 
 /* Mobile Header Styles */
 @media (max-width: 768px) {
+    /* Keep header compact in mobile: single-row layout */
     .desktop-header {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         align-items: center;
-        padding: 8px 0;
+        width: 100%;
+        padding: 6px 0;
     }
 
     .header-flex {
-        flex-direction: column;
+        flex-direction: row;
         align-items: center;
-        gap: 8px;
-        padding: 8px 0;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 8px;
+        width: 100%;
     }
 
     .logo img,
@@ -414,6 +419,9 @@ header.site-header.scrolled .site-tagline {
     .primary-menu-wrapper {
         width: 100%;
     }
+
+    /* Hide desktop primary menu on mobile; use dropdown triggered by the menu button */
+    .primary-menu-wrapper { display: none !important; }
 
     .primary-menu {
         justify-content: flex-start;
@@ -450,6 +458,67 @@ header.site-header.scrolled .site-tagline {
 
 }
 
+/* Mobile-specific header & overlay adjustments (dropdown-style menu) */
+@media (max-width: 768px) {
+    /* Replace fixed full-screen overlays with dropdown panels beneath header */
+    .mobile-overlay {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: auto;
+        background: var(--surface);
+        z-index: 1150;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        display: none;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    .mobile-overlay.active { display: block; }
+    .mobile-overlay .mobile-overlay-inner {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 12px 16px;
+        box-shadow: none;
+    }
+
+    /* Hide breaking news ticker on small screens to declutter header area */
+    .full-width-top .breaking-news {
+        display: none !important;
+    }
+
+    /* Signup button next to Login */
+    .signup-btn {
+        background: transparent;
+        border: 2px solid rgba(212,175,55,0.95);
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    .signup-btn:hover { background: var(--gold); color: #111; box-shadow: 0 8px 18px rgba(212,175,55,0.12); }
+
+    /* Condense text across header, footer and pages on mobile */
+    header.site-header, .site-footer, .panel-heading h2, .post-header h1, .page-header h1 {
+        font-size: 0.95rem;
+    }
+
+    /* Make cards feel premium on mobile */
+    .card {
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+        margin-bottom: 18px;
+        overflow: hidden;
+    }
+    .card-body { padding: 22px; }
+    .card h3 { font-size: 1.15rem; }
+    .card p { font-size: 0.95rem; color: var(--text-soft); }
+    .card img { height: 200px; object-fit: cover; }
+}
+
 .login-btn {
     background: var(--button-color);
     color: #fff;
@@ -463,6 +532,21 @@ header.site-header.scrolled .site-tagline {
 
 .login-btn:hover {
     transform: translateY(-1px);
+}
+
+/* Ensure sufficient contrast for header/login buttons on gold header */
+header.site-header .login-btn,
+header.site-header #mobileLoginBtn,
+#mobileLoginBtn {
+    background-color: #111;
+    color: #fff;
+    border: none;
+}
+
+/* Stronger background for hero labels globally */
+.hero-label {
+    background: rgba(0, 0, 0, 0.95);
+    color: #fff;
 }
 
 #readingProgress {
@@ -1176,6 +1260,99 @@ header.site-header.scrolled .site-tagline {
 
 .footer-column .widget li {
     margin-bottom: 12px;
+}
+
+/* Full-bleed header and footer to cover viewport horizon */
+header.site-header,
+.site-footer {
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    width: 100vw;
+    box-sizing: border-box;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.site-footer::before {
+    left: 0;
+    right: 0;
+}
+
+/* Responsive: stack main and sidebar on small viewports and fix right-alignment */
+@media (max-width: 900px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+        margin: 24px 0;
+        gap: 24px;
+    }
+    .sidebar {
+        position: static;
+        top: auto;
+        max-width: none;
+        width: 100%;
+        margin: 0;
+    }
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* Sidebar featured posts — ensure clean layout and prevent title overlap */
+.widget.featured-posts .featured-card {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    min-height: auto;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(31,41,55,0.06);
+    background: transparent;
+}
+.widget.featured-posts .featured-card a img,
+.widget.featured-posts .featured-card img {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 8px;
+    min-width: 88px;
+}
+.widget.featured-posts .featured-card h4 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+/* Ensure featured and hero media scale and don't overlap content */
+.card img,
+.featured-main img,
+.featured-media img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Strong, specific contrast overrides for remaining color-contrast findings */
+.hero-overlay .hero-label,
+.featured-content > .hero-label {
+    background-color: rgba(0, 0, 0, 0.98) !important;
+    color: #ffffff !important;
+    mix-blend-mode: normal !important;
+    position: relative !important;
+    z-index: 60 !important;
+    display: inline-block !important;
+}
+
+#mobileLoginBtn {
+    background-color: #0b0b0b !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: none !important;
+    position: relative !important;
+    z-index: 1200 !important;
 }
 
 .footer-column .widget a {

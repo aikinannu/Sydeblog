@@ -61,7 +61,6 @@
 
     <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
 </footer>
-</footer>
 
 <!-- Login / Signup modal (used by theme JS) -->
 <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
