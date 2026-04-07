@@ -1335,6 +1335,27 @@ header.site-header,
     padding-right: 24px;
 }
 
+/* Ensure header inner container spans the full viewport while keeping safe gutters */
+header.site-header > .container,
+header.site-header > .desktop-header,
+header.site-header .header-flex {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    header.site-header > .container,
+    header.site-header > .desktop-header,
+    header.site-header .header-flex {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
 .site-footer::before {
     left: 0;
     right: 0;
