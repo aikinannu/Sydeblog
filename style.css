@@ -1335,6 +1335,60 @@ header.site-header,
     padding-right: 24px;
 }
 
+/* Ensure header background spans the full viewport regardless of inner container sizing */
+header.site-header {
+    position: relative;
+    overflow: visible;
+}
+header.site-header::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    width: 100vw;
+    height: 100%;
+    background: var(--gold);
+    z-index: -1;
+    pointer-events: none;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+}
+
+/* Ensure footer background also spans viewport */
+.site-footer::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 100%;
+    background: var(--footer-bg);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Force header inner containers to span full width while keeping safe gutters */
+header.site-header .container,
+header.site-header .desktop-header,
+header.site-header .header-flex {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    header.site-header .container,
+    header.site-header .desktop-header,
+    header.site-header .header-flex {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
 /* Ensure header inner container spans the full viewport while keeping safe gutters */
 header.site-header > .container,
 header.site-header > .desktop-header,
@@ -1636,9 +1690,15 @@ body.dark {
 }
 
 .single-post {
-    max-width: 1200px;
+    max-width: 1400px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 20px;
+}
+
+/* Allow the article content to take advantage of the wider container on large screens */
+.single-post .post-content {
+    max-width: none;
 }
 
 .post-thumbnail {
