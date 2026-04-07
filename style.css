@@ -1742,6 +1742,31 @@ body.dark {
     margin-bottom: 40px;
 }
 
+/* Mobile: expand post content closer to the viewport edges for better reading density */
+@media (max-width: 520px) {
+    /* Slightly reduce global container gutters on very small screens to give more room */
+    .container { padding-left: 8px; padding-right: 8px; }
+
+    /* Remove per-article padding so `.post-content-inner` controls gutters */
+    .single-post, .page-post { padding-left: 0; padding-right: 0; }
+
+    /* Narrow text column padding so text sits closer to the edge while keeping a small safe gutter */
+    .post-content-inner { padding: 0 8px; }
+
+    /* Let media visually extend closer to the edges (but still fit on small screens) */
+    .post-content img,
+    .post-content figure {
+        display: block;
+        width: calc(100% + 16px);
+        margin: 16px -8px;
+    }
+}
+
+@media (max-width: 900px) and (min-width: 521px) {
+    /* Slightly roomier but still tighter gutters for mid-size devices */
+    .post-content-inner { padding: 0 12px; }
+}
+
 /* Center and limit the readable text column while keeping media visually wide */
 .post-content-inner {
     max-width: 72ch;
