@@ -45,64 +45,91 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Mobile menu toggle (old system - keeping for compatibility)
     menuToggle?.addEventListener('click', () => {
-        mobileMenuOverlay?.classList.toggle('active');
-        const expanded = menuToggle.getAttribute('aria-expanded') === 'true' ? 'false' : 'true';
+        if (!mobileMenuOverlay) return;
+        mobileMenuOverlay.classList.toggle('active');
+        const isActive = mobileMenuOverlay.classList.contains('active');
+        const expanded = isActive ? 'true' : 'false';
         menuToggle?.setAttribute('aria-expanded', expanded);
-        document.body.style.overflow = mobileMenuOverlay?.classList.contains('active') ? 'hidden' : '';
+        mobileMenuOverlay.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        document.body.style.overflow = isActive ? 'hidden' : '';
     });
 
-    // New mobile menu toggle
+    // New mobile menu toggle (ARIA + body-scroll handling)
     mobileMenuToggle?.addEventListener('click', () => {
-        mobileMenuOverlay?.classList.toggle('active');
-        document.body.style.overflow = mobileMenuOverlay?.classList.contains('active') ? 'hidden' : '';
+        if (!mobileMenuOverlay) return;
+        mobileMenuOverlay.classList.toggle('active');
+        const isActive = mobileMenuOverlay.classList.contains('active');
+        mobileMenuToggle?.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        mobileMenuOverlay.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        document.body.style.overflow = isActive ? 'hidden' : '';
     });
 
-    // Mobile search toggle
+    // Mobile search toggle (ARIA)
     mobileSearchToggle?.addEventListener('click', () => {
-        mobileSearchOverlay?.classList.toggle('active');
-        document.body.style.overflow = mobileSearchOverlay?.classList.contains('active') ? 'hidden' : '';
+        if (!mobileSearchOverlay) return;
+        mobileSearchOverlay.classList.toggle('active');
+        const isActive = mobileSearchOverlay.classList.contains('active');
+        mobileSearchToggle?.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        mobileSearchOverlay.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        document.body.style.overflow = isActive ? 'hidden' : '';
     });
 
-    // Mobile user toggle
+    // Mobile user toggle (ARIA)
     mobileUserToggle?.addEventListener('click', () => {
-        mobileUserOverlay?.classList.toggle('active');
-        document.body.style.overflow = mobileUserOverlay?.classList.contains('active') ? 'hidden' : '';
+        if (!mobileUserOverlay) return;
+        mobileUserOverlay.classList.toggle('active');
+        const isActive = mobileUserOverlay.classList.contains('active');
+        mobileUserToggle?.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        mobileUserOverlay.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        document.body.style.overflow = isActive ? 'hidden' : '';
     });
 
-    // Close mobile overlays
+    // Close mobile overlays (ensure ARIA states updated)
     mobileMenuClose?.addEventListener('click', () => {
         mobileMenuOverlay?.classList.remove('active');
         menuToggle?.setAttribute('aria-expanded', 'false');
+        mobileMenuToggle?.setAttribute('aria-expanded', 'false');
+        mobileMenuOverlay?.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
     });
 
     mobileSearchClose?.addEventListener('click', () => {
         mobileSearchOverlay?.classList.remove('active');
+        mobileSearchToggle?.setAttribute('aria-expanded', 'false');
+        mobileSearchOverlay?.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
     });
 
     mobileUserClose?.addEventListener('click', () => {
         mobileUserOverlay?.classList.remove('active');
+        mobileUserToggle?.setAttribute('aria-expanded', 'false');
+        mobileUserOverlay?.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
     });
 
-    // Close mobile overlays when clicking outside
+    // Close mobile overlays when clicking outside (update ARIA)
     [mobileMenuOverlay, mobileSearchOverlay, mobileUserOverlay].forEach(overlay => {
         overlay?.addEventListener('click', (e) => {
             if (e.target === overlay) {
                 overlay.classList.remove('active');
+                overlay.setAttribute('aria-hidden', 'true');
                 document.body.style.overflow = '';
                 menuToggle?.setAttribute('aria-expanded', 'false');
+                mobileMenuToggle?.setAttribute('aria-expanded', 'false');
+                mobileSearchToggle?.setAttribute('aria-expanded', 'false');
+                mobileUserToggle?.setAttribute('aria-expanded', 'false');
             }
         });
     });
 
-    // Close mobile menu when clicking menu items
+    // Close mobile menu when clicking menu items (update ARIA)
     const mobileMenuItems = document.querySelectorAll('.mobile-menu-items a, .mobile-pages a');
     mobileMenuItems.forEach(item => {
         item.addEventListener('click', () => {
             mobileMenuOverlay?.classList.remove('active');
+            mobileMenuOverlay?.setAttribute('aria-hidden', 'true');
             menuToggle?.setAttribute('aria-expanded', 'false');
+            mobileMenuToggle?.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = '';
         });
     });
@@ -158,16 +185,21 @@ document.addEventListener('DOMContentLoaded', function () {
     const tabContents = document.querySelectorAll('.tab-content');
 
     loginBtn?.addEventListener('click', () => {
+        if (!modal) return;
         modal.style.display = 'block';
+        modal.setAttribute('aria-hidden', 'false');
     });
 
     closeModal?.addEventListener('click', () => {
+        if (!modal) return;
         modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
     });
 
     window.addEventListener('click', (event) => {
         if (event.target === modal) {
             modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true');
         }
     });
 

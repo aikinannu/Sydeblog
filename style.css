@@ -1834,6 +1834,49 @@ body.dark {
     }
 }
 
+/* Accessibility & Mobile Layout Fixes */
+@media (max-width: 768px) {
+    /* Disable sticky header on small screens to avoid content overlap */
+    header.site-header {
+        position: static !important;
+        top: auto !important;
+        box-shadow: none !important;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .header-flex {
+        padding: 8px 0 !important;
+    }
+
+    /* Ensure inner content of full-bleed sections keep safe gutters */
+    .full-width-top > *,
+    .full-width-top .breaking-news,
+    .full-width-top .hero-carousel {
+        padding-left: 16px;
+        padding-right: 16px;
+        box-sizing: border-box;
+    }
+
+    /* Reduce hero spacing on small screens */
+    .hero-carousel {
+        margin-top: 12px;
+        height: 360px;
+    }
+
+    /* Prefer smaller container gutters on mobile */
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    html { scroll-padding-top: 0; }
+}
+
+/* Desktop: ensure anchors scroll below sticky header */
+@media (min-width: 769px) {
+    html { scroll-padding-top: 84px; }
+}
+
 @media (max-width: 480px) {
     .footer-column .widget a:hover {
         transform: none;
