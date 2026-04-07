@@ -184,12 +184,34 @@ header.site-header.scrolled {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    transition: color 0.3s ease;
+    transition: color 0.3s ease, transform 0.25s ease;
+    position: relative;
+    z-index: 1;
+    display: inline-block;
 }
 
 .primary-menu li a:hover {
     color: rgba(255, 255, 255, 0.95);
 }
+
+/* Primary menu animated underline / micro interaction */
+.primary-menu li a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #d4af37 0%, #b8860b 100%);
+    border-radius: 3px;
+    transition: left 0.28s ease, width 0.28s ease;
+}
+.primary-menu li a:hover::after,
+.primary-menu li a:focus::after {
+    left: 12%;
+    width: 76%;
+}
+
 
 /* Mobile/desktop header branding control: hide duplicate branding on small screens */
 .mobile-header {
@@ -704,6 +726,18 @@ header.site-header #mobileLoginBtn,
     text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
+/* Headline entrance animation (respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes headlineIn {
+        from { opacity: 0; transform: translateY(12px) scale(0.99); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .hero-overlay h1 {
+        animation: headlineIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        transform-origin: left top;
+    }
+}
+
 .hero-overlay p {
     max-width: 520px;
     color: rgba(255, 255, 255, 0.95);
@@ -1004,6 +1038,31 @@ header.site-header #mobileLoginBtn,
     transform: translateY(-8px);
     box-shadow: var(--premium-shadow);
     border-color: rgba(212, 175, 55, 0.2);
+}
+
+/* Card sheen and lifted micro-interaction */
+.card::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -40%;
+    width: 40%;
+    height: 220%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-140%) rotate(20deg);
+    transition: transform 0.9s ease;
+    pointer-events: none;
+}
+.card:hover::after {
+    transform: translateX(240%) rotate(20deg);
+}
+
+/* Improved hover/focus states for keyboard users */
+.card:focus-within,
+.card:focus {
+    outline: none;
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.10);
 }
 
 .card img {

@@ -14,7 +14,7 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-04-07T09:13:16.897Z",
+    "timestamp": "2026-04-07T09:54:46.622Z",
     "url": "http://localhost/prosite/wordpress/",
     "toolOptions": {
       "reporter": "v1"
@@ -996,6 +996,32 @@
               }
             ],
             "impact": null,
+            "html": "<button id=\"mobileSignupBtn\" class=\"signup-btn mobile-only\" aria-label=\"Sign up\">Sign up</button>",
+            "target": [
+              "#mobileSignupBtn"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-allowed-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attributes are used correctly for the defined role"
+              }
+            ],
+            "none": [
+              {
+                "id": "aria-unsupported-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute is supported"
+              }
+            ],
+            "impact": null,
             "html": "<div class=\"breaking-news\" role=\"region\" aria-label=\"Breaking news\">",
             "target": [
               ".breaking-news"
@@ -1712,6 +1738,24 @@
             "html": "<button id=\"mobileLoginBtn\" class=\"login-btn mobile-only\" aria-label=\"Login\">Login</button>",
             "target": [
               "#mobileLoginBtn"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-conditional-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<button id=\"mobileSignupBtn\" class=\"signup-btn mobile-only\" aria-label=\"Sign up\">Sign up</button>",
+            "target": [
+              "#mobileSignupBtn"
             ]
           },
           {
@@ -2549,6 +2593,24 @@
               }
             ],
             "impact": null,
+            "html": "<button id=\"mobileSignupBtn\" class=\"signup-btn mobile-only\" aria-label=\"Sign up\">Sign up</button>",
+            "target": [
+              "#mobileSignupBtn"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "aria-prohibited-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "impact": null,
             "html": "<div class=\"breaking-news\" role=\"region\" aria-label=\"Breaking news\">",
             "target": [
               ".breaking-news"
@@ -3226,6 +3288,38 @@
             "html": "<button id=\"mobileLoginBtn\" class=\"login-btn mobile-only\" aria-label=\"Login\">Login</button>",
             "target": [
               "#mobileLoginBtn"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-valid-attr-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute values are valid"
+              },
+              {
+                "id": "aria-errormessage",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+              },
+              {
+                "id": "aria-level",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-level values are valid"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<button id=\"mobileSignupBtn\" class=\"signup-btn mobile-only\" aria-label=\"Sign up\">Sign up</button>",
+            "target": [
+              "#mobileSignupBtn"
             ]
           },
           {
@@ -4021,6 +4115,24 @@
             "all": [],
             "none": [],
             "impact": null,
+            "html": "<button id=\"mobileSignupBtn\" class=\"signup-btn mobile-only\" aria-label=\"Sign up\">Sign up</button>",
+            "target": [
+              "#mobileSignupBtn"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-valid-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute name is valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
             "html": "<div class=\"breaking-news\" role=\"region\" aria-label=\"Breaking news\">",
             "target": [
               ".breaking-news"
@@ -4496,6 +4608,31 @@
                 "relatedNodes": [],
                 "impact": "critical",
                 "message": "Element has inner text that is visible to screen readers"
+              },
+              {
+                "id": "aria-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-label attribute exists and is not empty"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button id=\"mobileSignupBtn\" class=\"signup-btn mobile-only\" aria-label=\"Sign up\">Sign up</button>",
+            "target": [
+              "#mobileSignupBtn"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "button-has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Element has inner text that is visible to screen readers"
               }
             ],
             "all": [],
@@ -4876,6 +5013,31 @@
             "html": "<button id=\"mobileLoginBtn\" class=\"login-btn mobile-only\" aria-label=\"Login\">Login</button>",
             "target": [
               "#mobileLoginBtn"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#000000",
+                  "bgColor": "#f0f0f0",
+                  "contrastRatio": 18.42,
+                  "fontSize": "12.0pt (16px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 18.42"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button id=\"mobileSignupBtn\" class=\"signup-btn mobile-only\" aria-label=\"Sign up\">Sign up</button>",
+            "target": [
+              "#mobileSignupBtn"
             ]
           },
           {
@@ -12480,6 +12642,24 @@
             "all": [],
             "none": [],
             "impact": null,
+            "html": "<button id=\"mobileSignupBtn\" class=\"signup-btn mobile-only\" aria-label=\"Sign up\">Sign up</button>",
+            "target": [
+              "#mobileSignupBtn"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "no-focusable-content",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have focusable descendants"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
             "html": "<button class=\"tab-btn active\" data-cat=\"5\">Business</button>",
             "target": [
               "button[data-cat=\"5\"]"
@@ -13798,6 +13978,26 @@
             "html": "<button id=\"mobileLoginBtn\" class=\"login-btn mobile-only\" aria-label=\"Login\">Login</button>",
             "target": [
               "#mobileLoginBtn"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button id=\"mobileSignupBtn\" class=\"signup-btn mobile-only\" aria-label=\"Sign up\">Sign up</button>",
+            "target": [
+              "#mobileSignupBtn"
             ]
           },
           {

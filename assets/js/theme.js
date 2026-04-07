@@ -410,4 +410,59 @@ document.addEventListener('DOMContentLoaded', function () {
         // ensure anchors are keyboard-focusable inside the scroll container
         primaryMenu.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '0'));
     })();
+
+    // Micro-interactions: card tilt + subtle parallax for hero overlay
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && !('ontouchstart' in window)) {
+        // Card tilt interaction
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.style.willChange = 'transform';
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const px = (x / rect.width) - 0.5;
+                const py = (y / rect.height) - 0.5;
+                const rotateY = (px * 8).toFixed(2);
+                const rotateX = (-py * 6).toFixed(2);
+                card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                card.style.boxShadow = '0 30px 60px rgba(0,0,0,0.12)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.boxShadow = '';
+                card.style.transition = 'transform 0.45s ease, box-shadow 0.45s ease';
+                setTimeout(() => { card.style.transition = ''; }, 480);
+            });
+            // keyboard focus support
+            card.addEventListener('focusin', () => {
+                card.style.transform = 'translateY(-8px)';
+                card.style.boxShadow = '0 20px 40px rgba(0,0,0,0.08)';
+            });
+            card.addEventListener('focusout', () => {
+                card.style.transform = '';
+                card.style.boxShadow = '';
+            });
+        });
+
+        // Subtle hero overlay parallax
+        const heroCarousel = document.querySelector('.hero-carousel');
+        if (heroCarousel) {
+            heroCarousel.addEventListener('mousemove', (e) => {
+                const rect = heroCarousel.getBoundingClientRect();
+                const px = (e.clientX - rect.left) / rect.width - 0.5;
+                const py = (e.clientY - rect.top) / rect.height - 0.5;
+                const overlay = heroCarousel.querySelector('.hero-overlay');
+                if (overlay) {
+                    overlay.style.transform = `translate(${px * 6}px, ${py * 6}px)`;
+                }
+            });
+            heroCarousel.addEventListener('mouseleave', () => {
+                const overlay = heroCarousel.querySelector('.hero-overlay');
+                if (overlay) overlay.style.transform = '';
+            });
+        }
+    }
 });
