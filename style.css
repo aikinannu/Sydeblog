@@ -692,26 +692,27 @@ body.single .main-grid { gap: calc(var(--block-gap) * 1.75); }
 
 
 @media (max-width: 768px) {
+    /* Keep header elements on a single row: branding left, menu controls right */
     .header-flex {
-        flex-direction: column;
-        text-align: center;
+        flex-direction: row;
+        text-align: left;
+        align-items: center;
+        gap: 12px;
     }
 
-    .primary-menu {
-        overflow-x: auto;
-    }
+    .branding-area { flex: 0 0 auto; }
+    .header-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 
-    /* hide desktop nav on small screens and use slide-in mobile menu */
+    .primary-menu { overflow-x: auto; }
+
+    /* hide desktop nav on small screens and show mobile menu toggle */
     .nav { display: none; }
     .mobile-menu-toggle { display: inline-block; }
 
-    .hero-carousel {
-        height: 360px;
-    }
+    .hero-carousel { height: 360px; }
 
-    .site-tagline {
-        display: none;
-    }
+    /* hide tagline on very small screens to keep header compact */
+    .site-tagline { display: none; }
 }
 
 @media (max-width: 480px) {
