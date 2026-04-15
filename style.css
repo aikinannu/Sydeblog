@@ -169,6 +169,22 @@ a { text-decoration: none; color: inherit; }
     flex-direction: column;
 }
 
+/* Ensure brand text and logo are vertically centered within the header */
+.branding-area .brand-text {
+    justify-content: center;
+}
+.branding-area .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ensure header controls (toggle) align vertically with branding */
+.header-controls, .header-controls button {
+    align-items: center;
+    display: inline-flex;
+}
+
 .site-title {
     font-family: var(--heading-font-family);
     font-size: var(--site-title-size, 1.8rem);
