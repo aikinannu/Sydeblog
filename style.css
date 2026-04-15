@@ -145,7 +145,8 @@ a { text-decoration: none; color: inherit; }
     display: flex;
     align-items: center;
     gap: 24px;
-    padding: 12px 0;
+    padding: 18px 0;
+    justify-content: space-between;
 }
 
 .branding-area {
@@ -153,7 +154,15 @@ a { text-decoration: none; color: inherit; }
     flex-direction: row;
     align-items: center;
     gap: 12px;
+    flex: 0 0 auto;
 }
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-right .header-controls { margin-left: 0; }
 
 .branding-area .brand-text {
     display: flex;
@@ -396,8 +405,8 @@ body.single .post-thumbnail .wp-post-image {
 /* keep inner content aligned with .container padding */
 .site-header > .container,
 .site-footer > .container {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: 32px;
+    padding-right: 32px;
 }
 
 /* ========================
