@@ -154,6 +154,12 @@
         });
     });
 
+    wp.customize('site_title_size', function( value ) {
+        value.bind(function(newVal) {
+            docEl.style.setProperty('--site-title-size', newVal + 'px');
+        });
+    });
+
     wp.customize('logo_shape', function( value ) {
         value.bind(function(newVal) {
             var br = (newVal === 'round') ? '50%' : '0%';

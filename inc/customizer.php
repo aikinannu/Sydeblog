@@ -157,6 +157,19 @@ function sydeblog_customize($wp_customize) {
         'choices'  => [ 'square' => __('Square', 'sydeblog'), 'round' => __('Round (circular)', 'sydeblog') ],
     ]);
 
+    /* Site title size */
+    $wp_customize->add_setting('site_title_size', [
+        'default'           => 28,
+        'sanitize_callback' => 'sydeblog_sanitize_positive_int',
+        'transport'         => 'postMessage',
+    ]);
+    $wp_customize->add_control('site_title_size', [
+        'label'    => __('Site Title Size (px)', 'sydeblog'),
+        'section'  => 'sydeblog_options',
+        'type'     => 'number',
+        'input_attrs' => [ 'min' => 12, 'max' => 72, 'step' => 1 ],
+    ]);
+
     $wp_customize->add_setting('breaking_bg_color', [
         'default'           => '#000000',
         'sanitize_callback' => 'sydeblog_sanitize_hex_color',

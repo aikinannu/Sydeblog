@@ -162,7 +162,7 @@ a { text-decoration: none; color: inherit; }
 
 .site-title {
     font-family: var(--heading-font-family);
-    font-size: 1.8rem;
+    font-size: var(--site-title-size, 1.8rem);
     color: #fff;
 }
 

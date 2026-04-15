@@ -118,11 +118,13 @@ function sydeblog_scripts() {
 
     // Logo controls (size in px, and shape => border-radius)
     $logo_size = intval( get_theme_mod( 'logo_size', 64 ) ) . 'px';
+    // Site title size (px)
+    $site_title_size = intval( get_theme_mod( 'site_title_size', 28 ) ) . 'px';
     $logo_shape_opt = in_array( get_theme_mod( 'logo_shape', 'square' ), array( 'square', 'round' ), true ) ? get_theme_mod( 'logo_shape', 'square' ) : 'square';
     $logo_border_radius = ( 'round' === $logo_shape_opt ) ? '50%' : '0%';
 
     $custom_css = sprintf(
-        ":root { --primary: %s; --primary-color: %s; --button-color: %s; --accent: %s; --accent-color: %s; --footer-bg: %s; --footer-text: %s; --header-bg: %s; --breaking-bg: %s; --container-max-width: %s; --base-font-size: %s; --body-line-height: %s; --h1-size: %s; --h2-size: %s; --h3-size: %s; --block-gap: %s; --card-padding: %s; --heading-color: %s; --body-color: %s; --heading-font-family: %s; --heading-font: %s; --hero-constrain: %s; --sidebar-featured-image-width: %s; --sidebar-featured-image-height: %s; --sidebar-trend-image-size: %s; --sidebar-trend-thumb-size: %s; --sidebar-title-size: %s; --sidebar-card-gap: %s; --sidebar-card-padding: %s; --sidebar-image-fit: %s; --post-hero-overlay-bottom: %s; --homepage-inner-padding: %s; --homepage-grid-gap: %s; --logo-size: %s; --logo-border-radius: %s; }",
+        ":root { --primary: %s; --primary-color: %s; --button-color: %s; --accent: %s; --accent-color: %s; --footer-bg: %s; --footer-text: %s; --header-bg: %s; --breaking-bg: %s; --container-max-width: %s; --base-font-size: %s; --body-line-height: %s; --h1-size: %s; --h2-size: %s; --h3-size: %s; --block-gap: %s; --card-padding: %s; --heading-color: %s; --body-color: %s; --heading-font-family: %s; --heading-font: %s; --hero-constrain: %s; --sidebar-featured-image-width: %s; --sidebar-featured-image-height: %s; --sidebar-trend-image-size: %s; --sidebar-trend-thumb-size: %s; --sidebar-title-size: %s; --sidebar-card-gap: %s; --sidebar-card-padding: %s; --sidebar-image-fit: %s; --post-hero-overlay-bottom: %s; --homepage-inner-padding: %s; --homepage-grid-gap: %s; --site-title-size: %s; --logo-size: %s; --logo-border-radius: %s; }",
         esc_attr( $primary_color ),
         esc_attr( $primary_color ),
         esc_attr( $button_color ),
@@ -156,6 +158,7 @@ function sydeblog_scripts() {
         esc_attr( $post_hero_overlay_bottom ),
         esc_attr( $homepage_inner_padding ),
         esc_attr( $homepage_grid_gap ),
+        esc_attr( $site_title_size ),
         esc_attr( $logo_size ),
         esc_attr( $logo_border_radius )
     );
