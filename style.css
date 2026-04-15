@@ -861,12 +861,11 @@ main#main-content.container {
     position: fixed;
     inset: 0;
     background: rgba(0,0,0,0.45);
-    display: none;
+        display: none;
     z-index: 1100;
     padding: 0;
-    display: flex;
-    justify-content: flex-end;
-    align-items: stretch;
+        justify-content: flex-end;
+        align-items: stretch;
 }
 
 /* Spacing between the Load More button and the surrounding card blocks
