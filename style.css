@@ -1,8 +1,16 @@
 /*
-Theme Name: SydeBlog Pro
+Theme Name: SydeBlog
+Theme URI: https://example.com/sydeblog
 Author: Aikin Annu
-Version: 1.4 (Final Refined)
-Description: Premium modern blog theme with responsive layout, accessibility, and performance optimization.
+Author URI: https://example.com
+Description: Premium modern blog theme with responsive layout, and customizable theme options.
+Version: 1.3 (Refined)
+Tested up to: 6.4
+Requires PHP: 7.4
+Text Domain: sydeblog
+Tags: blog, responsive, accessibility-ready, custom-logo, dark-mode
+License: GPL-2.0+
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 /* ========================
@@ -10,35 +18,72 @@ Description: Premium modern blog theme with responsive layout, accessibility, an
 ======================== */
 :root {
     --bg: #faf9f6;
-    --bg-overlay: rgba(212, 175, 55, 0.12);
     --surface: #ffffff;
-    --surface-alt: #f8f4ee;
-
     --text: #1a1a1a;
-    --text-soft: #4b5563;
+
+/* -----------------------
+   Context-specific width & alignment helpers
+   (post pages, homepage, sidebar)
+   ----------------------- */
+/* Post / Homepage content width presets */
     --muted: #6b7280;
 
     --primary: #1a1a1a;
     --accent: #d4af37;
-    --button: #b99b5c;
-
-    --footer-bg: #1a1a1a;
-    --footer-text: #ffffff;
-
-    --radius: 16px;
-    --radius-sm: 8px;
-
-    --shadow: 0 20px 40px rgba(0,0,0,0.08);
-    --shadow-lg: 0 25px 50px rgba(0,0,0,0.1);
-
     --gold: linear-gradient(135deg, #d4af37, #b8860b);
 
-    --heading-font: 'Playfair Display', serif;
-    --body-font: 'Inter', sans-serif;
+    --radius: 16px;
+    --shadow: 0 20px 40px rgba(0,0,0,0.08);
+
+    /* Theme typography & layout variables (overridden by Customizer inline styles) */
+    --heading-font-family: 'Playfair Display', serif;
+    --body-font-family: 'Inter', sans-serif;
+
+    --container-max-width: 1500px;
+    --base-font-size: 14px;
+    --body-line-height: 1.6;
+    --h1-size: 32px;
+    --h2-size: 24px;
+
+/* Ensure post content inner area can be constrained independently for readability */
+body.post-width-narrow .post-content-inner { max-width: 700px; margin-left: auto; margin-right: auto; }
+body.post-width-wide .post-content-inner { max-width: 1100px; margin-left: auto; margin-right: auto; }
+body.post-width-full .post-content-inner { max-width: none; width: 100%; margin: 0; }
+
+/* Per-context alignment (more specific than global `content_alignment`) */
+body.post-content-align-left .post, body.post-content-align-left .card-body, body.post-content-align-left .entry-content { text-align: left; }
+body.post-content-align-center .post, body.post-content-align-center .card-body, body.post-content-align-center .entry-content { text-align: center; }
+body.post-content-align-justify .post, body.post-content-align-justify .card-body, body.post-content-align-justify .entry-content { text-align: justify; }
+
+body.home-content-align-left .post, body.home-content-align-left .card-body, body.home-content-align-left .entry-content { text-align: left; }
+body.home-content-align-center .post, body.home-content-align-center .card-body, body.home-content-align-center .entry-content { text-align: center; }
+body.home-content-align-justify .post, body.home-content-align-justify .card-body, body.home-content-align-justify .entry-content { text-align: justify; }
+
+/* Sidebar width presets: adjust main grid proportions */
+body.sidebar-width-narrow .main-grid { grid-template-columns: 3fr 1fr; }
+body.sidebar-width-wide .main-grid { grid-template-columns: 2fr 1fr; }
+body.sidebar-width-full .main-grid { grid-template-columns: 1fr 1fr; }
+
+/* Sidebar-specific alignment */
+body.sidebar-content-align-left .sidebar, body.sidebar-content-align-left .sidebar .widget { text-align: left; }
+body.sidebar-content-align-center .sidebar, body.sidebar-content-align-center .sidebar .widget { text-align: center; }
+body.sidebar-content-align-justify .sidebar, body.sidebar-content-align-justify .sidebar .widget { text-align: justify; }
+    --h3-size: 20px;
+    --block-gap: 24px;
+    --card-padding: 24px;
+    --heading-color: #111111;
+    --body-color: #1a1a1a;
+    --card-image-height: 240px;
+    /* Sidebar defaults (overridden by Customizer inline styles) */
+    --sidebar-featured-image-width: 130px;
+    --sidebar-featured-image-height: 92px;
+    --sidebar-trend-image-size: 80px;
+    --sidebar-title-size: 16px;
+    --sidebar-card-gap: 12px;
 }
 
 /* ========================
-   RESET
+   RESET / BASE
 ======================== */
 *,
 *::before,
@@ -48,34 +93,21 @@ Description: Premium modern blog theme with responsive layout, accessibility, an
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-    font-family: var(--body-font);
-    background: radial-gradient(circle at top, var(--bg-overlay), transparent 28%), var(--bg);
-    color: var(--text);
-    line-height: 1.7;
+    font-family: var(--body-font-family);
+    background: var(--bg);
+    color: var(--body-color);
+    line-height: var(--body-line-height);
+    font-size: var(--base-font-size);
     padding: 0 24px;
-    overflow-x: hidden;
 }
 
 /* Accessibility */
-:focus { outline: none; }
 :focus-visible {
-    outline: 3px solid var(--button);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 6px;
-}
-
-/* Reduce motion */
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto;
-    }
 }
 
 img { max-width: 100%; display: block; }
@@ -85,14 +117,16 @@ a { text-decoration: none; color: inherit; }
    LAYOUT
 ======================== */
 .container {
-    width: min(1500px, calc(100% - 48px));
+    width: min(var(--container-max-width), calc(100% - 48px));
     margin: 0 auto;
 }
 
-.full-width {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-}
+/* Make content blocks full-bleed from header to footer */
+.full-bleed { width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; }
+.full-bleed .container { max-width: 1500px; margin: 0 auto; padding: 0 24px; }
+
+/* Apply full-bleed to header, footer, and breaking section */
+.site-header.full-bleed, .site-footer.full-bleed, .breaking-news.full-bleed { box-shadow: none; }
 
 /* ========================
    HEADER
@@ -101,9 +135,10 @@ a { text-decoration: none; color: inherit; }
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: var(--gold);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(212,175,55,0.2);
+    /* measured at runtime via inline script; fallback for no-JS */
+    --site-header-height: 64px;
+    background: var(--header-bg, var(--gold));
+    box-shadow: 0 4px 20px rgba(212,175,55,0.1);
 }
 
 .header-flex {
@@ -113,40 +148,55 @@ a { text-decoration: none; color: inherit; }
     padding: 12px 0;
 }
 
-/* Branding */
 .branding-area {
     display: flex;
     flex-direction: column;
 }
 
 .site-title {
-    font-family: var(--heading-font);
-    font-size: 1.9rem;
+    font-family: var(--heading-font-family);
+    font-size: 1.8rem;
     color: #fff;
 }
 
 .site-tagline {
     font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
     color: rgba(255,255,255,0.9);
 }
 
-/* Navigation */
+/* Logo: size and optional round shape (controlled via Customizer) */
+.branding-area .logo a.custom-logo-link,
+.branding-area .logo .custom-logo-link {
+    display: inline-flex;
+    width: var(--logo-size, 64px);
+    height: var(--logo-size, 64px);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.branding-area .logo a.custom-logo-link img.custom-logo,
+.branding-area .logo img.custom-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--logo-border-radius, 0%);
+    display: block;
+}
+
+/* NAV */
 .nav { margin-left: auto; }
 
 .primary-menu {
     display: flex;
     gap: 20px;
     list-style: none;
-    overflow-x: auto;
 }
 
 .primary-menu a {
-    font-size: 0.82rem;
-    font-weight: 600;
+    font-size: 0.8rem;
     text-transform: uppercase;
     color: #fff;
+    font-weight: 600;
     position: relative;
 }
 
@@ -161,127 +211,83 @@ a { text-decoration: none; color: inherit; }
     transition: 0.3s;
 }
 
-.primary-menu a:hover::after,
-.primary-menu a:focus::after {
+.primary-menu a:hover::after {
+    width: 70%;
+    left: 15%;
+}
 
-    /* ===== Refined global overrides: hero ratio, typography, header full-bleed ===== */
-    /* Base typography variables (compact editorial scale) */
-    :root {
-        --base-font-size: 13px; /* compact base size (user requested 'very small') */
-        --body-line-height: 1.75;
-    }
+/* ========================
+   HERO
+======================== */
+.hero-carousel {
+    position: relative; /* ensure slides are positioned inside the carousel */
+    height: 640px; /* larger hero */
+    margin: 40px 0 64px; /* space between header and hero, and larger gap to featured section */
+    overflow: hidden;
+}
 
-    /* Apply compact base size (respecting user preferences) */
-    html {
-        font-size: var(--base-font-size);
-        -webkit-text-size-adjust: 100%;
-    }
-
-    /* Keep body readable at compact size */
-    body {
-        font-size: 1rem;
-        line-height: var(--body-line-height);
-    }
-
-    /* Mini headings — use clamp for accessibility and responsiveness */
-    h1 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
-    h2 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
-    h3 { font-size: clamp(1.1rem, 1.8vw, 1.35rem); }
-    h4 { font-size: clamp(1rem, 1.5vw, 1.1rem); }
-    h5 { font-size: clamp(0.95rem, 1.2vw, 1rem); }
-    h6 { font-size: clamp(0.9rem, 1.0vw, 0.95rem); }
-
-    /* Hero: prefer `aspect-ratio`, fallback to padding-top for older browsers */
-    .hero-carousel {
-        aspect-ratio: 16 / 9;
-        height: auto;
-        padding-top: 0;
-        margin-top: 24px;
-        position: relative;
-    }
-    .hero-slide { position: absolute; inset: 0; }
-    .hero-slide img,
-    .hero-carousel img,
-    .featured-main img,
-    .featured-media img,
-    .post-thumbnail img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        aspect-ratio: 16 / 9;
-        display: block;
-    }
-
-    /* Full-bleed header and footer (clean, no !important overrides) */
-    header.site-header,
-    .site-footer {
-        left: 0;
-        right: 0;
-        margin-left: 0;
-        margin-right: 0;
-        width: 100vw;
-        box-sizing: border-box;
-    }
-    header.site-header::before {
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100vw;
-    }
-
-    /* Preserve safe gutters inside the header */
-    header.site-header .container,
-    header.site-header .desktop-header,
-    header.site-header .header-flex {
-        max-width: none;
-        width: 100%;
-        padding-left: 24px;
-        padding-right: 24px;
-        box-sizing: border-box;
-    }
-
-    /* Slightly smaller gutters on narrow screens */
-    @media (max-width: 900px) {
-        header.site-header .container,
-        header.site-header .desktop-header,
-        header.site-header .header-flex {
-            padding-left: 12px;
-            padding-right: 12px;
-        }
-        .hero-carousel { margin-top: 12px; }
-        html { font-size: 13px; }
-    }
-    /* End of refined overrides */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.6s;
+}
 
 .hero-slide.active { opacity: 1; }
 
-.hero-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.hero-slide::before {
+    /* subtle overlay to improve text contrast */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 70%);
+    z-index: 1;
 }
+
+/* ========================
+   SINGLE POST: FULL-BLEED HERO
+   Make the featured image on single posts span the full viewport width
+   and remove the top gap below the sticky header. Applies to all devices.
+   This mirrors the `.full-bleed` visual behavior without changing templates.
+========================= */
+body.single .post-thumbnail {
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    width: 100vw;
+    max-width: 100vw;
+    box-sizing: border-box;
+    margin-top: 0;
+    margin-bottom: var(--block-gap);
+    overflow: hidden;
+}
+body.single .post-thumbnail img,
+body.single .post-thumbnail .wp-post-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+}
+
 
 .hero-overlay {
     position: absolute;
     bottom: 40px;
     left: 32px;
-    max-width: 700px;
     color: #fff;
+    z-index: 2;
 }
+
+.hero-media img { width:100%; height:100%; object-fit:cover; display:block; }
 
 .hero-overlay h1 {
-    font-family: var(--heading-font);
-    font-size: clamp(2.8rem, 5vw, 4.5rem);
-    line-height: 1.1;
-}
-
-/* ========================
-   GRID
-======================== */
-.main-grid {
-    display: grid;
-    grid-template-columns: 2.2fr 1fr;
-    gap: 36px;
-    margin: 40px 0;
+    font-family: var(--heading-font-family);
+    font-size: var(--h1-size);
 }
 
 /* ========================
@@ -289,40 +295,102 @@ a { text-decoration: none; color: inherit; }
 ======================== */
 .card {
     background: var(--surface);
-    border-radius: 20px;
+    border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow);
-    transition: 0.35s ease;
+    transition: 0.3s;
 }
 
 .card:hover {
     transform: translateY(-6px);
-    box-shadow: var(--shadow-lg);
 }
 
 .card img {
-    height: 240px;
+    width: 100%;
+    height: var(--card-image-height);
     object-fit: cover;
+    display: block;
 }
 
 .card-body {
-    padding: 24px;
+    padding: var(--card-padding);
+}
+
+.card h3 {
+    font-family: var(--heading-font-family);
+    margin-bottom: 12px;
 }
 
 .post-meta {
     font-size: 0.8rem;
-    text-transform: uppercase;
     color: var(--muted);
     margin-bottom: 10px;
 }
 
-.card h3 {
-    font-family: var(--heading-font);
-    margin-bottom: 12px;
+/* ========================
+   GRID
+======================== */
+.main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: calc(var(--block-gap) * 1.5);
+    margin: 40px 0;
 }
 
-.card p {
-    color: var(--text-soft);
+/* Layout helper used by single/page templates to place content and sidebar */
+.layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: calc(var(--block-gap) * 1.5);
+    align-items: start;
+    margin: 24px 0;
+}
+
+@media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+    .layout > .sidebar, .layout > .content { grid-column: 1 / -1 !important; width: 100%; }
+}
+
+/* Single post (desktop): keep post content full width and push the sidebar below
+   This affects only single post pages on desktop so other templates keep the two-column layout. */
+@media (min-width: 1025px) {
+    body.single .layout {
+        grid-template-columns: 1fr;
+    }
+    body.single .layout > .sidebar {
+        grid-column: 1 / -1;
+        width: 100%;
+        position: static;
+        margin-top: calc(var(--block-gap) * 1.5);
+    }
+}
+
+/* space under the header so content doesn't feel cramped */
+.full-width-top { margin-top: 14px; }
+
+/* ========================
+   FULL BLEED SECTIONS
+   Make header, breaking bar, hero and footer backgrounds reach viewport edges
+   Note: `.full-width-top` is only a spacing wrapper and should not be full-bleed.
+======================== */
+.site-header,
+.breaking-news,
+.hero-carousel,
+.site-footer {
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    width: 100vw;
+    box-sizing: border-box;
+}
+
+/* keep inner content aligned with .container padding */
+.site-header > .container,
+.site-footer > .container {
+    padding-left: 24px;
+    padding-right: 24px;
 }
 
 /* ========================
@@ -330,31 +398,97 @@ a { text-decoration: none; color: inherit; }
 ======================== */
 .sidebar {
     display: grid;
-    gap: 24px;
+    gap: var(--sidebar-card-gap);
     position: sticky;
     top: 100px;
 }
 
+/* Sidebar featured and trending layout using Customizer variables */
+.widget.featured-posts .featured-card {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.widget.featured-posts .featured-card a { display: inline-block; }
+.widget.featured-posts .featured-card a img {
+    width: var(--sidebar-featured-image-width);
+    height: var(--sidebar-featured-image-height);
+    object-fit: var(--sidebar-image-fit, cover);
+    border-radius: 8px;
+}
+
+.widget.featured-posts .featured-card h4 {
+    font-size: var(--sidebar-title-size);
+    margin: 6px 0 0;
+}
+
+.widget.trending-posts .trend-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.widget.trending-posts .trend-thumb img {
+    width: var(--sidebar-trend-image-size);
+    height: var(--sidebar-trend-image-size);
+    object-fit: var(--sidebar-image-fit, cover);
+    border-radius: 6px;
+}
+
+.widget.trending-posts .trend-info a {
+    font-size: calc(var(--sidebar-title-size) - 2px);
+    line-height: 1.2;
+}
+
+/* ========================
+    Layout & Alignment helper rules
+    Controlled by Customizer: `page_layout` and `content_alignment`
+======================== */
+/* Wide layout: content stretches more within the viewport */
+body.layout-wide .container {
+     width: calc(100% - 48px);
+     max-width: none;
+}
+
+/* Content alignment helpers */
+body.content-align-left .post, body.content-align-left .card-body, body.content-align-left .entry-content { text-align: left; }
+body.content-align-center .post, body.content-align-center .card-body, body.content-align-center .entry-content { text-align: center; }
+body.content-align-justify .post, body.content-align-justify .card-body, body.content-align-justify .entry-content { text-align: justify; }
+
+/* Ensure headings keep left alignment when center/justify is set for readability
+    but allow override within specific blocks if needed. */
+body.content-align-center .card-body h3, body.content-align-justify .card-body h3 { text-align: left; }
+
 .widget {
     background: var(--surface);
-    padding: 20px;
+    padding: var(--sidebar-card-padding, 20px);
     border-radius: var(--radius);
+}
+
+/* Ensure widget lists do not touch the widget edges and inherit the widget padding
+   This keeps Latest/Explore lists visually consistent with other widget content. */
+.widget ul {
+    padding-left: var(--sidebar-card-padding, 12px);
+    margin: 0;
+    list-style: none;
+}
+.widget ul li {
+    padding: 6px 0;
 }
 
 /* ========================
    BUTTONS
 ======================== */
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     padding: 14px 24px;
     border-radius: 12px;
     background: var(--gold);
     color: #fff;
     border: none;
     cursor: pointer;
-    transition: 0.3s;
 }
 
 .btn:hover {
@@ -365,19 +499,15 @@ a { text-decoration: none; color: inherit; }
    FOOTER
 ======================== */
 .site-footer {
-    background: var(--footer-bg);
-    color: var(--footer-text);
+    background: var(--footer-bg, #1a1a1a);
+    color: var(--footer-text, #fff);
     padding: 60px 24px;
 }
 
 .footer-links {
     display: flex;
-    flex-wrap: wrap;
     gap: 20px;
-}
-
-.footer-links a {
-    color: rgba(255,255,255,0.8);
+    flex-wrap: wrap;
 }
 
 .footer-links a:hover {
@@ -385,29 +515,35 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ========================
-   SINGLE POST
-======================== */
-.single-post {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.post-content {
-    max-width: 72ch;
-    margin: 0 auto;
-    font-size: 1.1rem;
-    line-height: 1.8;
-}
-
-.post-content img {
-    width: 100%;
-    margin: 20px 0;
-    border-radius: 8px;
-}
-
-/* ========================
    RESPONSIVE
 ======================== */
+/* Stack frontpage grids on tablet and mobile and give cards more horizontal space */
+@media (max-width: 1024px) {
+    /* move to single-column layout so content spans wider on tablet */
+    .main-grid { grid-template-columns: 1fr; }
+
+    /* place sidebar under main content and make both full-width */
+    .main-grid > .sidebar, .main-grid > .content-panel { width: 100%; }
+    .main-grid > .sidebar { position: static; top: auto; }
+    .main-grid { grid-auto-flow: row; }
+    /* Ensure grid children occupy the full row (robust override) */
+    .main-grid > .content-panel, .main-grid > .sidebar { grid-column: 1 / -1 !important; }
+    .main-grid { grid-template-columns: 1fr !important; }
+    .main-grid > .sidebar { position: static !important; top: auto !important; width: 100% !important; }
+
+    /* Featured/trending/latest should stack vertically and use full width */
+    .featured-block .container { grid-template-columns: 1fr; }
+    .trending-grid, .latest-grid { grid-template-columns: 1fr; }
+
+    /* expand the main container padding so cards feel wider on tablet */
+    main#main-content.container { width: calc(100% - 32px); }
+
+    /* ensure individual cards take the full available width */
+    .trending-grid article.card, .latest-grid article.card, .featured-card, .featured-main, .featured-side { width: 100%; max-width: none; margin: 0; }
+
+    /* larger thumbnail height on tablet for stronger visual impact */
+    .card img { height: 320px; }
+}
 @media (max-width: 900px) {
     .main-grid {
         grid-template-columns: 1fr;
@@ -415,31 +551,150 @@ a { text-decoration: none; color: inherit; }
 
     .sidebar {
         position: static;
+        width: 100%;
     }
 }
+
+/* Reduce side gutters on single post and page views and make hero/post images fill the content area on small screens */
+@media (max-width: 900px) {
+    body.single main#main-content.container,
+    body.page main#main-content.container {
+        width: 100%;
+        max-width: none;
+        padding-left: 12px;
+        padding-right: 12px;
+        box-sizing: border-box;
+    }
+
+    /* Make post hero/thumbnail span the available content width without creating overflow */
+    body.single .post-thumbnail img,
+    body.page .post-thumbnail img,
+    .hero-media img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    /* Constrain full-bleed inner container padding so images don't create extra gaps */
+    .full-bleed .container { padding-left: 12px; padding-right: 12px; }
+
+    /* Ensure post content inner area uses the available width */
+    body.single .post-content-inner { padding-left: 0; padding-right: 0; }
+}
+
+/* Overlay styling for post header when placed inside the hero image */
+.post-header--overlay {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: var(--post-hero-overlay-bottom, 36px);
+    width: min(var(--container-max-width), calc(100% - 48px));
+    color: #fff;
+    /* keep overlay above most content but allow runtime placement to avoid covering the header */
+    z-index: 1001;
+    padding: 18px 22px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.6) 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.post-header--overlay h1 { color: #fff; font-size: var(--h1-size); margin: 0 0 8px; }
+.post-header h1 { font-size: var(--h1-size); margin: 0 0 8px; }
+
+/* Inline meta + category next to title */
+.post-header .post-header-top { display: flex; align-items: center; gap: 12px; justify-content: flex-start; flex-wrap: wrap; margin-bottom: 8px; }
+.post-header--overlay .post-header-top { display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+.post-category-badge { display: inline-block; padding: 6px 10px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; text-transform: uppercase; }
+.post-header--overlay .post-category-badge { background: rgba(255,255,255,0.12); color: #fff; }
+.post-header .post-category-badge { background: transparent; color: var(--muted); border: 1px solid rgba(0,0,0,0.06); }
+.post-header--overlay .post-meta { color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+.post-header--overlay .post-excerpt { margin-top: 8px; color: rgba(255,255,255,0.95); }
+
+/* ========================
+   Stacked header (below hero image)
+   When the header is not overlaid on the hero, present it as a separated
+   stacked block that visually separates the hero from the post content.
+   Applies across all devices for single posts.
+======================== */
+.post-header--stacked {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(var(--container-max-width), calc(100% - 48px));
+    margin-top: 12px;
+    margin-bottom: calc(var(--block-gap) * 0.75);
+    color: var(--heading-color);
+    background: var(--surface);
+    padding: 20px 22px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    z-index: 1;
+}
+.post-header--stacked h1 { color: var(--heading-color); font-size: var(--h1-size); margin: 0 0 8px; }
+.post-header--stacked .post-header-top { display:flex; align-items:center; gap:12px; justify-content:flex-start; flex-wrap:wrap; margin-bottom:8px; }
+.post-header--stacked .post-meta { color: var(--muted); font-size: 0.95rem; }
+.post-header--stacked .post-excerpt { margin-top: 8px; color: var(--muted); }
+
+/* Post spacing tweaks: increase gap between content and sidebar on single posts,
+   and ensure vertical spacing when stacked on smaller viewports. */
+body.single .main-grid { gap: calc(var(--block-gap) * 1.75); }
+@media (max-width: 1024px) {
+    body.single .main-grid { gap: calc(var(--block-gap) * 1.25); }
+}
+@media (max-width: 900px) {
+    body.single .sidebar { margin-top: var(--block-gap); }
+}
+
+/* Reduce overlay headline size on narrow screens and ensure it sits below the sticky header */
+.media-override-note {}
+@media (max-width: 480px) {
+    .post-header--overlay {
+        /* position relative to the hero top so it never gets visually hidden by the sticky header */
+        top: calc(var(--site-header-height, 64px) + 8px);
+        bottom: auto;
+        padding: 10px;
+        z-index: 1001;
+    }
+    .post-header--overlay h1, .post-header h1 { font-size: calc(var(--h1-size) * 0.55); line-height: 1.02; margin-bottom: 6px; }
+    .post-header--overlay .post-meta { font-size: 0.85rem; }
+}
+.post-header--overlay .post-meta { color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+.post-header--overlay .post-excerpt { margin-top: 8px; color: rgba(255,255,255,0.95); }
+
+/* Ensure the overlay behaves on small screens and sits below the sticky header */
+@media (max-width: 768px) {
+    .post-header--overlay {
+        top: calc(var(--site-header-height, 64px) + 12px);
+        bottom: auto;
+        padding: 14px;
+        z-index: 1001;
+    }
+    .post-header--overlay h1, .post-header h1 { font-size: calc(var(--h1-size) * 0.8); }
+}
+
 
 @media (max-width: 768px) {
     .header-flex {
         flex-direction: column;
         text-align: center;
-        gap: 16px;
     }
 
-    .site-tagline {
-        display: none;
+    .primary-menu {
+        overflow-x: auto;
     }
+
+    /* hide desktop nav on small screens and use slide-in mobile menu */
+    .nav { display: none; }
+    .mobile-menu-toggle { display: inline-block; }
 
     .hero-carousel {
         height: 360px;
     }
 
-    .hero-overlay {
-        left: 16px;
-        bottom: 24px;
-    }
-
-    .primary-menu {
-        gap: 12px;
+    .site-tagline {
+        display: none;
     }
 }
 
@@ -452,7 +707,313 @@ a { text-decoration: none; color: inherit; }
         height: 200px;
     }
 
-    .post-content {
-        padding: 0 8px;
-    }
+    .hero-carousel { min-height: 220px; }
+    .hero-overlay { bottom: 16px; left: 12px; }
 }
+
+/* ========================
+   RTL Support & Responsive Tweaks
+   Added: better RTL handling and improved small-screen behavior
+======================== */
+
+html[dir="rtl"] {
+    direction: rtl;
+}
+
+html[dir="rtl"] .primary-menu {
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .primary-menu a::after {
+    left: auto;
+    right: 15%;
+}
+
+html[dir="rtl"] .hero-overlay {
+    left: auto;
+    right: 32px;
+    text-align: right;
+}
+
+/* Improve hero responsiveness */
+.hero-carousel {
+    min-height: 320px;
+}
+
+/* note: single .card img rule above controls card image dimensions; remove conflicting duplicates */
+
+/* ========================
+   FEATURED, TRENDING, LATEST & SIDEBAR UPDATES
+======================== */
+.featured-block {
+    /* Visual section only: the inner .container will provide the grid layout.
+       This prevents nested/full-bleed grid conflicts which caused horizontal overflow. */
+    margin: 36px 0 56px;
+}
+
+/* When featured-block is used as full-bleed, scope the grid to its inner container
+   so the visual background stretches full-width but the content stays aligned */
+.featured-block .container {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    margin: 0 auto;
+    align-items: start;
+    width: min(var(--container-max-width), calc(100% - 48px));
+}
+
+/* Homepage: use the homepage inner padding variable to keep frontpage sections consistent */
+.home .content-panel,
+.home .featured-block .container,
+main#main-content.container {
+    padding-left: var(--homepage-inner-padding, 24px);
+    padding-right: var(--homepage-inner-padding, 24px);
+    box-sizing: border-box;
+}
+.featured-main { border-radius: var(--radius); overflow: hidden; background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.02)); }
+.featured-main img { width: 100%; height: 520px; object-fit: cover; display: block; }
+.featured-main .featured-content { padding: 20px 22px; }
+.featured-side { display: grid; gap: 16px; }
+.featured-card { display: flex; gap: 12px; align-items: flex-start; }
+.featured-card img { width: 130px; height: 92px; object-fit: cover; border-radius: 8px; }
+
+.trending-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--homepage-grid-gap, 18px); margin-bottom: 28px; }
+.latest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--homepage-grid-gap, 24px); }
+
+.card-body h3 { font-size: 1.125rem; margin-bottom: 8px; }
+.card-body p { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+
+.sidebar .card { display: block; }
+.sidebar .card img { height: 180px; object-fit: cover; border-radius: 12px; }
+
+@media (max-width: 900px) {
+    .featured-block .container { grid-template-columns: 1fr; }
+    .trending-grid, .latest-grid { grid-template-columns: 1fr; }
+}
+
+/* Slightly tighter container on small screens */
+@media (max-width: 900px) {
+    .container { padding: 0 16px; }
+    .hero-carousel { min-height: 280px; }
+}
+
+@media (max-width: 480px) {
+    .site-title { font-size: 1.4rem; }
+    .card img { height: 180px; max-height: none; }
+    .header-flex { padding: 10px 0; }
+    .site-footer { padding: 40px 12px; }
+}
+
+/* Footer columns stack on narrow screens for readability */
+@media (max-width: 680px) {
+    .footer-widgets { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .footer-branding { text-align: center; }
+}
+
+/* ========================
+   Header controls, premium footer, categories, comments
+======================== */
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.mobile-menu-toggle { display: none; }
+
+.header-controls button {
+    background: transparent;
+    border: 0;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.header-controls button:focus {
+    outline: 3px solid rgba(255,255,255,0.15);
+}
+
+.search-form-container {
+    position: absolute;
+    top: 100%;
+    right: 24px;
+    background: var(--surface);
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    display: none;
+    z-index: 1002;
+}
+
+.search-form-container.active { display: block; }
+.mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    z-index: 1100;
+    padding: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: stretch;
+}
+
+/* Spacing between the Load More button and the surrounding card blocks
+   Applied across all viewports so the control reads as a separated element
+   and improves the premium visual hierarchy. */
+.load-more-wrap {
+    text-align: center;
+    margin-top: calc(var(--block-gap) * 0.75);
+    margin-bottom: calc(var(--block-gap) * 1.25);
+}
+
+/* Mobile: expand content cards to use the full stacked width (do not affect tablet/desktop) */
+@media (max-width: 480px) {
+    /* make the main content area use full available width so cards can expand
+       to the area previously shared with the sidebar when stacked */
+    main#main-content.container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        box-sizing: border-box;
+    }
+
+    /* ensure grid children occupy the full row and remove extra horizontal gaps */
+    .main-grid, .tab-grid, .trending-grid, .latest-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* make cards and featured items span the full width available */
+    .trending-grid article.card,
+    .latest-grid article.card,
+    .featured-card,
+    .featured-main,
+    .featured-side,
+    .card {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+
+    /* reduce inner paddings slightly so text appears wider without changing desktop */
+    .card-body {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    /* Make sidebar widgets also use the full width when stacked */
+    .sidebar, .sidebar .widget {
+        width: 100% !important;
+        box-sizing: border-box;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    /* Keep floating controls inside viewport to avoid horizontal overflow */
+    .back-to-top { right: 12px !important; }
+}
+
+.mobile-overlay.active { display: flex; }
+
+.mobile-menu {
+    background: var(--surface);
+    padding: 20px;
+    width: 320px;
+    max-width: 85%;
+    height: 100vh;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    box-shadow: -8px 0 24px rgba(0,0,0,0.12);
+    border-radius: 0;
+    overflow-y: auto;
+}
+
+.mobile-overlay.active .mobile-menu { transform: translateX(0); }
+
+/* Breaking news styles */
+.breaking-news {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--breaking-bg, #000);
+    color: #fff;
+    padding: 8px 20px;
+}
+
+.breaking-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.breaking-scroll { overflow: hidden; white-space: nowrap; }
+.breaking-scroll a { display: inline-block; margin-right: 16px; color: #fff; opacity: 0.95; }
+ 
+/* Breaking ticker inner track (used by JS for seamless loop) */
+.breaking-track { display: inline-flex; align-items: center; gap: 16px; }
+.breaking-track.clone { opacity: 1; }
+
+.breaking-news { --ticker-height: auto; }
+
+/* ========================
+   FOOTER: constrain newsletter and two-column footer links
+======================== */
+.footer-premium { display: flex; gap: 32px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.footer-branding { flex: 1 1 260px; min-width: 180px; }
+.footer-content { flex: 2 1 640px; display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.footer-widgets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; flex: 1 1 420px; }
+.footer-column { min-width: 0; }
+.footer-newsletter { flex: 0 0 320px; max-width: 420px; box-sizing: border-box; }
+.footer-newsletter .newsletter-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.footer-newsletter input[type="email"] { flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.08); background: transparent; }
+.footer-newsletter button { flex: 0 0 auto; padding: 12px 18px; border-radius: 8px; border: none; background: var(--button-color); color: var(--button-text, #111); margin-left: 8px; }
+
+.site-info { margin-top: 28px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.footer-menu .footer-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; align-items: start; }
+.footer-menu .footer-links li { list-style: none; margin: 0; padding: 0; }
+.footer-menu .footer-links li::marker { display: none; }
+.footer-menu .footer-links a { display: inline-block; padding: 6px 0; color: var(--muted); }
+
+.site-footer { overflow-x: hidden; }
+
+@media (max-width: 900px) {
+    .footer-widgets { grid-template-columns: 1fr; }
+    .footer-content { flex-direction: column; }
+    .footer-newsletter { max-width: 100%; flex: 1 1 100%; }
+    .footer-menu .footer-links { grid-template-columns: 1fr; }
+    .footer-premium { gap: 16px; }
+    .footer-newsletter .newsletter-form { flex-direction: column; align-items: stretch; }
+    .footer-newsletter input[type="email"], .footer-newsletter button { width: 100%; margin: 0; }
+    .footer-newsletter button { margin-top: 8px; }
+}
+.footer-premium { display: flex; gap: 32px; align-items: flex-start; justify-content: space-between; }
+.footer-branding h2 { font-size: 1.6rem; margin-bottom: 8px; }
+.footer-newsletter form { display: flex; gap: 8px; }
+.footer-newsletter input[type="email"] { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); background: transparent; color: #fff; }
+.footer-newsletter button { background: var(--button-color); color: #111; padding: 12px 18px; border-radius: 8px; border: none; }
+
+.category-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab-btn { background: transparent; border: 1px solid rgba(0,0,0,0.06); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.related-posts .related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.related-posts .card-body h4 { font-size: 1rem; }
+@media (max-width:900px) { .related-posts .related-grid { grid-template-columns: 1fr; } }
+
+.comment-list { list-style: none; padding: 0; margin: 0; }
+.comment-list li { padding: 16px; border-bottom: 1px solid rgba(0,0,0,0.04); display: flex; gap: 12px; align-items: flex-start; }
+.comment-list .comment-author { font-weight: 600; }
+.comment-list .comment-meta { font-size: 0.8rem; color: var(--muted); }
+
+.back-to-top { position: fixed; right: 20px; bottom: 20px; background: var(--accent); color: #fff; border: none; padding: 10px 12px; border-radius: 8px; display: none; z-index: 2000; }
+.back-to-top.show { display: block; }
+
+.card-body p { color: var(--muted); }
