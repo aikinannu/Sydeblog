@@ -943,6 +943,51 @@ main#main-content.container {
 
 .mobile-overlay.active .mobile-menu { transform: translateX(0); }
 
+/* Make the mobile menu fullscreen on tablet and smaller viewports and center menu items */
+@media (max-width: 1024px) {
+    .nav { display: none; }
+    .mobile-menu-toggle { display: inline-block; }
+
+    .mobile-overlay { justify-content: center; }
+    .mobile-menu {
+        width: 100%;
+        max-width: 100%;
+        padding: 40px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-primary-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        align-items: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .mobile-primary-menu a {
+        font-size: 1.2rem;
+        color: var(--heading-color, #111);
+        font-weight: 600;
+        text-transform: none;
+    }
+
+    .mobile-menu-close {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        background: transparent;
+        border: 0;
+        font-size: 32px;
+        line-height: 1;
+        color: var(--heading-color, #111);
+        cursor: pointer;
+    }
+}
+
 /* Breaking news styles */
 .breaking-news {
     display: flex;

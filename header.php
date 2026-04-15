@@ -36,6 +36,11 @@
             </div>
         </div>
 
+        <!-- Mobile / Tablet menu toggle -->
+        <button id="mobileMenuToggle" class="mobile-menu-toggle header-controls-toggle" aria-expanded="false" aria-controls="mobileMenuOverlay" aria-label="<?php echo esc_attr_x( 'Open menu', 'aria label', 'sydeblog' ); ?>">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
         <!-- ================= NAVIGATION ================= -->
         <nav class="nav" role="navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'sydeblog' ); ?>">
             <?php
@@ -53,6 +58,22 @@
     </div>
 
 </header>
+<!-- Mobile menu overlay (fullscreen on narrow viewports) -->
+<div id="mobileMenuOverlay" class="mobile-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="mobile-menu" role="document">
+        <button id="mobileMenuClose" class="mobile-menu-close" aria-label="<?php echo esc_attr_x( 'Close menu', 'aria label', 'sydeblog' ); ?>">&times;</button>
+        <?php
+            if ( has_nav_menu( 'primary' ) ) {
+                wp_nav_menu( [
+                    'theme_location' => 'primary',
+                    'container'      => false,
+                    'menu_class'     => 'mobile-primary-menu',
+                    'fallback_cb'    => false,
+                ] );
+            }
+        ?>
+    </div>
+</div>
 <script>
 (function(){
     function setHeaderHeight(){
