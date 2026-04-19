@@ -26,7 +26,7 @@
         while ($featured->have_posts()) : $featured->the_post(); ?>
 
             <div class="featured-card">
-                <a href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
+                <a href="<?php echo esc_url( get_permalink() ); ?>" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
                     <?php if (has_post_thumbnail()) : ?>
                         <?php the_post_thumbnail('medium'); ?>
                     <?php else : ?>
@@ -35,8 +35,8 @@
                 </a>
 
                 <h4>
-                    <a href="<?php the_permalink(); ?>">
-                        <?php the_title(); ?>
+                    <a href="<?php echo esc_url( get_permalink() ); ?>">
+                        <?php echo esc_html( get_the_title() ); ?>
                     </a>
                 </h4>
             </div>
@@ -91,7 +91,7 @@
             
             <div class="trend-row">
                 <div class="trend-thumb">
-                    <a href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
+                    <a href="<?php echo esc_url( get_permalink() ); ?>" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
                         <?php if (has_post_thumbnail()) : ?>
                             <?php the_post_thumbnail('thumbnail'); ?>
                         <?php else : ?>
@@ -101,8 +101,8 @@
                 </div>
 
                 <div class="trend-info">
-                    <a href="<?php the_permalink(); ?>">
-                        <?php the_title(); ?>
+                    <a href="<?php echo esc_url( get_permalink() ); ?>">
+                        <?php echo esc_html( get_the_title() ); ?>
                     </a>
                 </div>
             </div>
@@ -135,8 +135,8 @@
         if ($recent->have_posts()) :
             while ($recent->have_posts()) : $recent->the_post(); ?>
                 <li>
-                    <a href="<?php the_permalink(); ?>">
-                        <?php the_title(); ?>
+                    <a href="<?php echo esc_url( get_permalink() ); ?>">
+                        <?php echo esc_html( get_the_title() ); ?>
                     </a>
                 </li>
         <?php endwhile; else : ?>

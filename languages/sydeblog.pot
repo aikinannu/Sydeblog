@@ -1,0 +1,307 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: sydeblog\n"
+"POT-Creation-Date: 2026-04-19 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: sydeblog-generate-pot.php\n"
+
+#: front-page.php:8
+msgid "Breaking news"
+msgstr ""
+
+#: front-page.php:9
+msgid "Breaking"
+msgstr ""
+
+#: front-page.php:25
+msgid "No breaking news available."
+msgstr ""
+
+#: front-page.php:36
+msgid "Featured stories"
+msgstr ""
+
+#: front-page.php:55
+msgid "Hero placeholder"
+msgstr ""
+
+#: front-page.php:60
+msgid "Featured Story"
+msgstr ""
+
+#: front-page.php:82
+msgid "No featured content yet"
+msgstr ""
+
+#: front-page.php:103
+msgid "Explore Categories"
+msgstr ""
+
+#: front-page.php:123
+msgid "Trending Now"
+msgstr ""
+
+#: front-page.php:166
+msgid "Latest Stories"
+msgstr ""
+
+#: front-page.php:208
+msgid "Load More"
+msgstr ""
+
+#: header.php:12
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:41
+msgid "Primary Menu"
+msgstr ""
+
+#: header.php:55
+msgid "Open menu"
+msgstr ""
+
+#: header.php:67
+msgid "Close menu"
+msgstr ""
+
+#: header.php:69
+msgid "Search for:"
+msgstr ""
+
+#: header.php:71
+msgid "Search..."
+msgstr ""
+
+#: header.php:72
+msgid "Search"
+msgstr ""
+
+#: footer.php:9
+msgid "Facebook"
+msgstr ""
+
+#: footer.php:12
+msgid "Instagram"
+msgstr ""
+
+#: footer.php:15
+msgid "X (Twitter)"
+msgstr ""
+
+#: footer.php:18
+msgid "TikTok"
+msgstr ""
+
+#: footer.php:21
+msgid "LinkedIn"
+msgstr ""
+
+#: footer.php:38
+msgid "Stay Updated"
+msgstr ""
+
+#: footer.php:39
+msgid "Get the latest posts delivered to your inbox."
+msgstr ""
+
+#: footer.php:41
+msgid "Email address"
+msgstr ""
+
+#: footer.php:42
+msgid "Enter your email"
+msgstr ""
+
+#: footer.php:43
+msgid "Subscribe"
+msgstr ""
+
+#: footer.php:63
+msgid "All rights reserved."
+msgstr ""
+
+#: index.php:20
+msgid "Read More"
+msgstr ""
+
+#: index.php:30
+msgid "« Previous"
+msgstr ""
+
+#: index.php:31
+msgid "Next »"
+msgstr ""
+
+#: index.php:37
+msgid "No posts found"
+msgstr ""
+
+#: index.php:38
+msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr ""
+
+#: comments.php:39
+msgid "Comments are closed."
+msgstr ""
+
+#: inc/license.php:8
+msgid "Please activate your theme license."
+msgstr ""
+
+#: functions.php:42
+msgid "Primary Menu"
+msgstr ""
+
+#: functions.php:43
+msgid "Footer Menu"
+msgstr ""
+
+#: functions.php:275
+msgid "Squared"
+msgstr ""
+
+#: functions.php:283
+msgid "Hero: Featured Story"
+msgstr ""
+
+#: functions.php:289
+msgid "Featured Grid"
+msgstr ""
+
+#: functions.php:403
+msgid "Main Sidebar"
+msgstr ""
+
+#: functions.php:412
+msgid "Ad Area"
+msgstr ""
+
+#: functions.php:421
+msgid "Footer Column 1"
+msgstr ""
+
+#: functions.php:430
+msgid "Footer Column 2"
+msgstr ""
+
+#: functions.php:439
+msgid "Footer Column 3"
+msgstr ""
+
+#: functions.php:606
+msgid "No supported PHP image editor extension was detected (GD or Imagick)."
+msgstr ""
+
+#: functions.php:609
+msgid "PHP GD extension is not available. GD is recommended for local XAMPP/Windows setups."
+msgstr ""
+
+#: functions.php:612
+msgid "PHP Imagick extension is not available. Imagick is optional but useful on some servers."
+msgstr ""
+
+#: functions.php:616
+msgid "The uploads directory is not writable: %s"
+msgstr ""
+
+#: functions.php:626
+msgid "Image editor health check"
+msgstr ""
+
+#: functions.php:632
+msgid "Recommended actions:"
+msgstr ""
+
+#: functions.php:634
+msgid "If you run the site locally with XAMPP, enable GD in php.ini (uncomment or add extension=gd or extension=php_gd2.dll) then restart Apache."
+msgstr ""
+
+#: functions.php:635
+msgid "Ensure the folder wp-content/uploads is writable by the webserver."
+msgstr ""
+
+#: functions.php:636
+msgid "Use Tools → Site Health for more diagnostics."
+msgstr ""
+
+#: functions.php:640
+msgid "Run image-editor test"
+msgstr ""
+
+#: functions.php:641
+msgid "Retry cropping in Customizer"
+msgstr ""
+
+#: functions.php:642
+msgid "Open Site Health"
+msgstr ""
+
+#: functions.php:645
+msgid "Running test…"
+msgstr ""
+
+#: functions.php:647
+msgid "Image editor test passed: "
+msgstr ""
+
+#: functions.php:648
+msgid "unknown"
+msgstr ""
+
+#: functions.php:649
+msgid "Test failed: "
+msgstr ""
+
+#: functions.php:650
+msgid "Request failed: "
+msgstr ""
+
+#: sidebar.php:51
+msgid "Refined editorial curation for your homepage"
+msgstr ""
+
+#: sidebar.php:59
+msgid "Fresh perspectives on lifestyle, travel, and culture"
+msgstr ""
+
+#: sidebar.php:67
+msgid "Discover premium content that stands apart"
+msgstr ""
+
+#: sidebar.php:120
+msgid "Premium trends for modern storytelling"
+msgstr ""
+
+#: sidebar.php:143
+msgid "A guide to premium blog storytelling"
+msgstr ""
+
+#: sidebar.php:144
+msgid "Why editorial design matters today"
+msgstr ""
+
+#: sidebar.php:145
+msgid "How to build a modern writer’s portfolio"
+msgstr ""
+
+#: sidebar.php:146
+msgid "Creative direction for lifestyle publishing"
+msgstr ""
+
+#: sidebar.php:147
+msgid "Weekend reads for curious minds"
+msgstr ""
+
+#: single.php:28
+msgid "views"
+msgstr ""
+
+#: single.php:87
+msgid "Related Posts"
+msgstr ""

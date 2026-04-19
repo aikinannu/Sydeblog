@@ -5,7 +5,7 @@ function sydeblog_check_license() {
 
     if (!$license) {
         add_action('admin_notices', function () {
-            echo '<div class="notice notice-error"><p>Please activate your theme license.</p></div>';
+            echo '<div class="notice notice-error"><p>' . esc_html__( 'Please activate your theme license.', 'sydeblog' ) . '</p></div>';
         });
     }
 }

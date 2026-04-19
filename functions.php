@@ -641,8 +641,15 @@ function sydeblog_image_editor_health_check_admin_notice() {
     echo '<a class="button" href="' . esc_url( admin_url( 'customize.php' ) ) . '">' . esc_html__( 'Retry cropping in Customizer', 'sydeblog' ) . '</a> ';
     echo '<a class="button" href="' . esc_url( admin_url( 'site-health.php' ) ) . '">' . esc_html__( 'Open Site Health', 'sydeblog' ) . '</a></p>';
 
-    // Inline JS to call the AJAX test
-    echo '<script>document.addEventListener("DOMContentLoaded",function(){var btn=document.getElementById("sydeblog-run-image-test");if(!btn)return;btn.addEventListener("click",function(e){e.preventDefault();btn.textContent="Running test…";btn.disabled=true;fetch("' . esc_url( admin_url( 'admin-ajax.php' ) ) . '?action=sydeblog_test_image_editor",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"nonce=' . esc_js( $nonce ) . '"}).then(function(r){return r.json()}).then(function(data){if(data.success){alert("Image editor test passed: " + (data.data.editor || "unknown"));}else{alert("Test failed: " + (data.data && data.data.message ? data.data.message : JSON.stringify(data)));}btn.textContent="Run image-editor test";btn.disabled=false}).catch(function(err){alert("Request failed: " + err);btn.textContent="Run image-editor test";btn.disabled=false});});});</script>';
+    // Inline JS to call the AJAX test (localized strings)
+    $img_test_run_text = esc_js( __( 'Run image-editor test', 'sydeblog' ) );
+    $img_test_running_text = esc_js( __( 'Running test…', 'sydeblog' ) );
+    $img_test_passed_text = esc_js( __( 'Image editor test passed: ', 'sydeblog' ) );
+    $img_test_unknown_text = esc_js( __( 'unknown', 'sydeblog' ) );
+    $img_test_failed_text = esc_js( __( 'Test failed: ', 'sydeblog' ) );
+    $img_test_request_failed_text = esc_js( __( 'Request failed: ', 'sydeblog' ) );
+
+    echo '<script>document.addEventListener("DOMContentLoaded",function(){var btn=document.getElementById("sydeblog-run-image-test");if(!btn)return;btn.addEventListener("click",function(e){e.preventDefault();btn.textContent="' . $img_test_running_text . '";btn.disabled=true;fetch("' . esc_url( admin_url( 'admin-ajax.php' ) ) . '?action=sydeblog_test_image_editor",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"nonce=' . esc_js( $nonce ) . '"}).then(function(r){return r.json()}).then(function(data){if(data.success){alert("' . $img_test_passed_text . '" + (data.data.editor || "' . $img_test_unknown_text . '"));}else{alert("' . $img_test_failed_text . '" + (data.data && data.data.message ? data.data.message : JSON.stringify(data)));}btn.textContent="' . $img_test_run_text . '";btn.disabled=false}).catch(function(err){alert("' . $img_test_request_failed_text . '" + err);btn.textContent="' . $img_test_run_text . '";btn.disabled=false});});});</script>';
 
     echo '</div>';
 }

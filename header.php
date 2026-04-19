@@ -65,6 +65,15 @@
 <div id="mobileMenuOverlay" class="mobile-overlay" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="mobile-menu" role="document">
         <button id="mobileMenuClose" class="mobile-menu-close" aria-label="<?php echo esc_attr_x( 'Close menu', 'aria label', 'sydeblog' ); ?>">&times;</button>
+        <form role="search" method="get" class="overlay-search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+            <label for="overlay-search" class="screen-reader-text"><?php esc_html_e( 'Search for:', 'sydeblog' ); ?></label>
+            <div class="overlay-search-row">
+                <input id="overlay-search" class="overlay-search-input" type="search" name="s" placeholder="<?php echo esc_attr_x( 'Search...', 'placeholder', 'sydeblog' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>" />
+                <button type="submit" class="overlay-search-btn" aria-label="<?php echo esc_attr_x( 'Search', 'aria label', 'sydeblog' ); ?>">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
+            </div>
+        </form>
         <?php
             if ( has_nav_menu( 'primary' ) ) {
                 wp_nav_menu( [

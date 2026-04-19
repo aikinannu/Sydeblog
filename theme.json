@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "settings": {
+    "color": {
+      "custom": true,
+      "palette": [
+        { "slug": "primary", "color": "#0055ff", "name": "Primary" },
+        { "slug": "accent", "color": "#00c6ff", "name": "Accent" },
+        { "slug": "gold", "color": "#d4af37", "name": "Gold" },
+        { "slug": "dark", "color": "#1a1a1a", "name": "Dark" },
+        { "slug": "light", "color": "#ffffff", "name": "Light" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        { "fontFamily": "Inter, sans-serif", "name": "Inter", "slug": "inter" },
+        { "fontFamily": "Playfair Display, serif", "name": "Playfair Display", "slug": "playfair" }
+      ]
+    },
+    "spacing": {
+      "customPadding": true
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--bg)",
+      "text": "var(--text)"
+    }
+  }
+}

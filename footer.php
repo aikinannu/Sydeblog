@@ -1,24 +1,24 @@
-<footer class="site-footer">
+<footer class="site-footer full-bleed">
     <div class="container">
         <div class="footer-premium">
             <div class="footer-branding">
-                <h2><?php bloginfo('name'); ?></h2>
-                <p><?php echo esc_html(get_bloginfo('description')); ?></p>
+                <h2><?php echo esc_html( get_bloginfo( 'name' ) ); ?></h2>
+                <p><?php echo esc_html( get_bloginfo( 'description' ) ); ?></p>
                 <div class="social-links">
                     <?php if ($facebook = get_theme_mod('facebook_url')) : ?>
-                        <a href="<?php echo esc_url($facebook); ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook">📘</a>
+                        <a href="<?php echo esc_url( $facebook ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr__( 'Facebook', 'sydeblog' ); ?>">📘</a>
                     <?php endif; ?>
                     <?php if ($instagram = get_theme_mod('instagram_url')) : ?>
-                        <a href="<?php echo esc_url($instagram); ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+                        <a href="<?php echo esc_url( $instagram ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr__( 'Instagram', 'sydeblog' ); ?>">📷</a>
                     <?php endif; ?>
                     <?php if ($twitter = get_theme_mod('twitter_url')) : ?>
-                        <a href="<?php echo esc_url($twitter); ?>" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">🐦</a>
+                        <a href="<?php echo esc_url( $twitter ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr__( 'X (Twitter)', 'sydeblog' ); ?>">🐦</a>
                     <?php endif; ?>
                     <?php if ($tiktok = get_theme_mod('tiktok_url')) : ?>
-                        <a href="<?php echo esc_url($tiktok); ?>" target="_blank" rel="noopener noreferrer" aria-label="TikTok">🎵</a>
+                        <a href="<?php echo esc_url( $tiktok ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr__( 'TikTok', 'sydeblog' ); ?>">🎵</a>
                     <?php endif; ?>
                     <?php if ($linkedin = get_theme_mod('linkedin_url')) : ?>
-                        <a href="<?php echo esc_url($linkedin); ?>" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">💼</a>
+                        <a href="<?php echo esc_url( $linkedin ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr__( 'LinkedIn', 'sydeblog' ); ?>">💼</a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -38,7 +38,8 @@
                     <h3><?php esc_html_e('Stay Updated', 'sydeblog'); ?></h3>
                     <p><?php esc_html_e('Get the latest posts delivered to your inbox.', 'sydeblog'); ?></p>
                     <form class="newsletter-form" action="#" method="post">
-                        <input type="email" name="newsletter_email" placeholder="Enter your email" required>
+                        <label class="screen-reader-text" for="newsletter_email"><?php esc_html_e('Email address', 'sydeblog'); ?></label>
+                        <input id="newsletter_email" type="email" name="newsletter_email" placeholder="<?php echo esc_attr_x('Enter your email', 'placeholder', 'sydeblog'); ?>" required>
                         <button type="submit"><?php esc_html_e('Subscribe', 'sydeblog'); ?></button>
                     </form>
                 </div>
@@ -55,61 +56,19 @@
                     ]); ?>
                 <?php endif; ?>
             </div>
-            <p>&copy; <?php echo date('Y'); ?> SydeBlog. All rights reserved.</p>
+            <?php $copyright = get_theme_mod( 'copyright_text', '' ); ?>
+            <?php if ( $copyright ) : ?>
+                <p><?php echo wp_kses_post( $copyright ); ?></p>
+            <?php else : ?>
+                <p>&copy; <?php echo date('Y'); ?> <?php echo esc_html( get_bloginfo( 'name' ) ); ?>. <?php esc_html_e('All rights reserved.', 'sydeblog'); ?></p>
+            <?php endif; ?>
         </div>
     </div>
 
-    <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+    <button id="backToTop" class="back-to-top" aria-label="<?php echo esc_attr__( 'Back to top', 'sydeblog' ); ?>">↑</button>
 </footer>
 
-<!-- Login / Signup modal (used by theme JS) -->
-<div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="modal-content">
-        <span class="close-modal" aria-label="<?php esc_attr_e('Close', 'sydeblog'); ?>">&times;</span>
+    <?php wp_footer(); ?>
 
-        <div class="modal-tabs">
-            <button class="tab-link active" data-tab="login"><?php esc_html_e('Login', 'sydeblog'); ?></button>
-            <button class="tab-link" data-tab="signup"><?php esc_html_e('Sign up', 'sydeblog'); ?></button>
-        </div>
-
-        <div id="login-tab" class="tab-content active">
-            <form id="loginform">
-                <p>
-                    <label><?php esc_html_e('Username or Email', 'sydeblog'); ?>
-                        <input type="text" name="log" required>
-                    </label>
-                </p>
-                <p>
-                    <label><?php esc_html_e('Password', 'sydeblog'); ?>
-                        <input type="password" name="pwd" required>
-                    </label>
-                </p>
-                <p>
-                    <button type="submit" class="btn"><?php esc_html_e('Login', 'sydeblog'); ?></button>
-                </p>
-            </form>
-        </div>
-
-        <div id="signup-tab" class="tab-content">
-            <form id="signupForm">
-                <p>
-                    <label><?php esc_html_e('Username', 'sydeblog'); ?>
-                        <input type="text" name="user_login" required>
-                    </label>
-                </p>
-                <p>
-                    <label><?php esc_html_e('Email', 'sydeblog'); ?>
-                        <input type="email" name="user_email" required>
-                    </label>
-                </p>
-                <p>
-                    <button type="submit" class="btn"><?php esc_html_e('Sign up', 'sydeblog'); ?></button>
-                </p>
-            </form>
-        </div>
-    </div>
-</div>
-
-<?php wp_footer(); ?>
-</body>
-</html>
+    </body>
+    </html>

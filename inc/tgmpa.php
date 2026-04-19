@@ -10,12 +10,14 @@ function sydeblog_register_plugins() {
         [
             'name' => 'Elementor',
             'slug' => 'elementor',
-            'required' => true,
+            'required' => false,
+            'recommended' => true,
         ],
         [
             'name' => 'One Click Demo Import',
             'slug' => 'one-click-demo-import',
-            'required' => true,
+            'required' => false,
+            'recommended' => true,
         ]
     ];
 

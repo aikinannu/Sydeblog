@@ -3,12 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "devDependencies": {
-    "terser": "^5.18.0",
-    "clean-css-cli": "^5.8.0"
+    "esbuild": "^0.19.4"
   },
   "scripts": {
-    "build:js": "terser assets/js/theme.js -c -m -o assets/js/theme.min.js && terser assets/js/progress.js -c -m -o assets/js/progress.min.js",
-    "build:css": "cleancss -o style.min.css style.css",
+    "build:js": "esbuild assets/js/theme.js --minify --outfile=assets/js/theme.min.js --bundle",
+    "build:css": "esbuild style.css --minify --outfile=style.min.css",
     "build": "npm run build:css && npm run build:js"
   }
 }
